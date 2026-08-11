@@ -16,15 +16,38 @@
   <script type="module" src="/src/app.js"></script>
 </head>
 <body>
+  <div class="security-banner"><span>UNAUTHORIZED ACCESS DETECTED</span><span>CASE 001</span></div>
+  <header class="bureau-header"><a href="#case-cover" class="bureau-mark">B.I.B.</a><span class="case-status">Suspect online</span></header>
   <main id="case-file">
-    <section id="case-cover"><h1>CASE FILE: BANDARIYAAAAAH</h1></section>
-    <section id="identity"><h2>Identify the suspect</h2></section>
-    <section id="allegations"><h2>Review the allegations</h2></section>
-    <section id="ice-cream"><h2>Ice-cream testimony</h2></section>
-    <section id="jail-appeal"><h2>Jail appeal</h2></section>
-    <section id="interrogation"><h2>Rigged interrogation</h2></section>
-    <section id="verdict"><h2>GUILTY ON ALL COUNTS</h2></section>
-    <footer id="sincere-ending"><p>THE CASE IS CLOSED. THE FRIENDSHIP IS NOT.</p></footer>
+    <section id="case-cover" class="case-cover" data-phase="cover" aria-labelledby="case-title">
+      <p class="case-label">Bandariya Investigation Bureau · private file</p>
+      <h1 id="case-title">CASE FILE: <span>BANDARIYAAAAAH</span></h1>
+      <p>A confidential investigation into suspicious ice-cream activity, industrial-scale reel distribution, and one highly questionable jail resident.</p>
+      <span class="case-stamp" aria-hidden="true">Extremely suspicious</span>
+      <a href="#identity" class="action action--primary" data-open-case>Open evidence <span aria-hidden="true">↓</span></a>
+    </section>
+    <section id="identity" class="case-phase" data-phase="identity" aria-labelledby="identity-title">
+      <header class="phase-heading"><span aria-hidden="true">01</span><div><h2 id="identity-title">Identify the suspect</h2><p>Approach carefully. May demand ice cream without warning.</p></div></header>
+      <article class="evidence-sheet"><div class="suspect-silhouette" role="img" aria-label="Redacted silhouette representing the suspect"><span aria-hidden="true"></span></div><dl><div><dt>Alias</dt><dd>Bandariyaaaaah</dd></div><div><dt>Real identity</dt><dd>Classified until final disclosure</dd></div><div><dt>Residence</dt><dd>Maximum-security “jail”</dd></div><div><dt>Known weakness</dt><dd>Ice cream</dd></div><div><dt>Threat level</dt><dd>Adorable, but concerning</dd></div></dl></article>
+    </section>
+    <section id="allegations" class="case-phase" data-phase="allegations" aria-labelledby="allegations-title">
+      <header class="phase-heading"><span aria-hidden="true">02</span><div><h2 id="allegations-title">Review the allegations</h2><p>All evidence was collected through extremely biased methods.</p></div></header>
+      <div class="charges"><article><span>A-01</span><h3>Possession of suspicious quantities of ice cream</h3><p>Claims it was “just one scoop.” Investigators remain unconvinced.</p></article><article><span>A-02</span><h3>Operating an unlicensed reel distribution network</h3><p>Frequency: yes. Operating hours: whenever I unlock my phone. Retirement plan: send even more reels.</p><p>Investigator complaint status: secretly loves it.</p></article><article><span>A-03</span><h3>Repeated Bandariya behavior</h3><p>Evidence is overwhelming. Further explanation would be redundant.</p></article></div>
+    </section>
+    <section id="ice-cream" class="case-phase" data-phase="iceCream">
+      <fieldset data-question="iceCream"><legend>Could you survive seven days without ice cream?</legend><label><input type="radio" name="iceCream" value="obviously"> <span>Obviously</span></label><label><input type="radio" name="iceCream" value="no-chance"> <span>No chance</span></label></fieldset>
+      <p data-response="iceCream" aria-live="polite">Choose an answer to add testimony.</p><ul class="fallback-only"><li>Obviously: Confidence detected. Evidence not detected.</li><li>No chance: Finally, honest testimony.</li></ul>
+    </section>
+    <section id="jail-appeal" class="case-phase" data-phase="jail"><p data-jail-status aria-live="polite">Three reviews stand between the suspect and freedom.</p><div class="jail-actions"><button type="button" data-jail-primary>Apply for release</button><button type="button" data-innocence>I am innocent</button></div></section>
+    <section id="interrogation" class="case-phase" data-phase="interrogation" aria-labelledby="interrogation-title">
+      <h2 id="interrogation-title">Rigged interrogation</h2>
+      <fieldset data-question="reels"><legend>Why do you send so many reels?</legend><label><input type="radio" name="reels" value="public-service"> <span>Public service</span></label><label><input type="radio" name="reels" value="love"> <span>Because you love them</span></label><label><input type="radio" name="reels" value="cannot-stop"> <span>I cannot stop</span></label></fieldset>
+      <p data-response="reels" aria-live="polite">Choose an answer to add testimony.</p><ul class="fallback-only"><li>Public service: An unlicensed public service.</li><li>Because you love them: Accurate. Complaint withdrawn.</li><li>I cannot stop: Reel dependence confirmed.</li></ul>
+      <fieldset data-question="bandariya"><legend>Are you actually a Bandariya?</legend><label><input type="radio" name="bandariya" value="no"> <span>No</span></label><label><input type="radio" name="bandariya" value="maybe"> <span>Maybe</span></label><label><input type="radio" name="bandariya" value="absolutely"> <span>Absolutely</span></label></fieldset>
+      <p data-response="bandariya" aria-live="polite">Choose an answer to add testimony.</p><ul class="fallback-only"><li>No: Denial recorded.</li><li>Maybe: Partial confession accepted.</li><li>Absolutely: Case closed early.</li></ul>
+    </section>
+    <section id="verdict" class="verdict" data-verdict aria-labelledby="verdict-title"><p>FINAL DETERMINATION · NO APPEAL AVAILABLE</p><h2 id="verdict-title">GUILTY ON ALL COUNTS</h2><p>Continue sending reels for life, remain obsessed with ice cream, and tolerate being called Bandariyaaaaah forever.</p></section>
+    <footer id="sincere-ending" class="sincere-ending" data-sincere-ending><p>WARNING · SINCERITY DETECTED · SYSTEM MALFUNCTION</p><h2>Unfortunately, being this annoying is not grounds for ending a friendship.</h2><p>Anamika, jokes apart, I’m genuinely grateful for every reel, every ridiculous conversation, and all the chaos you bring into my life. You’ll always be my Bandariyaaaaah, and I’m lucky to call you my best friend.</p><p>THE CASE IS CLOSED. THE FRIENDSHIP IS NOT.</p></footer>
   </main>
 </body>
 </html>
