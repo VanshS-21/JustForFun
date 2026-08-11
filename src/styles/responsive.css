@@ -129,6 +129,10 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .bureau-mark:not([aria-disabled="true"]):hover {
+    background-color: var(--color-paper-deep);
+  }
+
   .action:not([aria-disabled="true"]):hover {
     transform: translateY(-1px);
   }

@@ -43,6 +43,7 @@ describe('design system CSS', () => {
     expect(css).toMatch(/\.bureau-mark\s*\{[^}]*align-items:\s*center/s);
     expect(css).toMatch(/\.bureau-mark\s*\{[^}]*justify-content:\s*center/s);
     expect(css).toMatch(/\.bureau-mark:active\s*\{[^}]*transform:/s);
+    expect(css).toMatch(/@media \(hover: hover\) and \(pointer: fine\)[\s\S]*?\.bureau-mark:not\(\[aria-disabled="true"\]\):hover\s*\{[^}]*background-color:\s*var\(--color-paper-deep\)/s);
   });
 
   it('reserves live-copy height in line-height units', () => {

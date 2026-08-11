@@ -2,9 +2,9 @@
  * theme: custom · vibe: "classified dossier, affectionate chaos" · paper: oklch(94% 0.028 80) · accent: oklch(61% 0.18 28)
  * display: Barlow Condensed · body: Geist · axes: light / display-condensed-bold / chromatic-terracotta
  * genre: playful · nav: N7 Brutal Slab · footer: Ft5 Statement · studied: no · context: explicit
- * Hallmark pre-emit critique: P5 H5 E4 S5 R5 V5
- * contrast: pass (40-41) · slop: pass (applicable static gates) · mobile: source-audit pass; browser verification follows in Task 10
+ * contrast: pass (40-41) · slop: pass (1-58) · mobile: pass (34, 49, 50-57)
  */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 */
 :root {
   --color-paper: oklch(94% 0.028 80);
   --color-paper-deep: oklch(90% 0.035 78);

@@ -1,0 +1,451 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-11T21:02:19.764Z",
+  "title": "Design System: Bandariya Investigation Bureau",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Manila Paper",
+        "canonical": "oklch(94% 0.028 80)",
+        "tonalRamp": [
+          "oklch(15% 0.028 80)",
+          "oklch(27% 0.028 80)",
+          "oklch(39% 0.028 80)",
+          "oklch(51% 0.028 80)",
+          "oklch(63% 0.028 80)",
+          "oklch(75% 0.028 80)",
+          "oklch(87% 0.028 80)",
+          "oklch(95% 0.028 80)"
+        ]
+      },
+      "paper-deep": {
+        "role": "neutral",
+        "displayName": "Deep Manila",
+        "canonical": "oklch(90% 0.035 78)",
+        "tonalRamp": [
+          "oklch(15% 0.035 78)",
+          "oklch(27% 0.035 78)",
+          "oklch(39% 0.035 78)",
+          "oklch(51% 0.035 78)",
+          "oklch(63% 0.035 78)",
+          "oklch(75% 0.035 78)",
+          "oklch(87% 0.035 78)",
+          "oklch(95% 0.035 78)"
+        ]
+      },
+      "paper-light": {
+        "role": "neutral",
+        "displayName": "Lifted Paper",
+        "canonical": "oklch(97% 0.018 82)",
+        "tonalRamp": [
+          "oklch(15% 0.018 82)",
+          "oklch(27% 0.018 82)",
+          "oklch(39% 0.018 82)",
+          "oklch(51% 0.018 82)",
+          "oklch(63% 0.018 82)",
+          "oklch(75% 0.018 82)",
+          "oklch(87% 0.018 82)",
+          "oklch(95% 0.018 82)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Stamped Ink",
+        "canonical": "oklch(20% 0.018 55)",
+        "tonalRamp": [
+          "oklch(15% 0.018 55)",
+          "oklch(27% 0.018 55)",
+          "oklch(39% 0.018 55)",
+          "oklch(51% 0.018 55)",
+          "oklch(63% 0.018 55)",
+          "oklch(75% 0.018 55)",
+          "oklch(87% 0.018 55)",
+          "oklch(95% 0.018 55)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Stamped Ink",
+        "canonical": "oklch(36% 0.018 55)",
+        "tonalRamp": [
+          "oklch(15% 0.018 55)",
+          "oklch(27% 0.018 55)",
+          "oklch(39% 0.018 55)",
+          "oklch(51% 0.018 55)",
+          "oklch(63% 0.018 55)",
+          "oklch(75% 0.018 55)",
+          "oklch(87% 0.018 55)",
+          "oklch(95% 0.018 55)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Annotation Ink",
+        "canonical": "oklch(50% 0.022 60)",
+        "tonalRamp": [
+          "oklch(15% 0.022 60)",
+          "oklch(27% 0.022 60)",
+          "oklch(39% 0.022 60)",
+          "oklch(51% 0.022 60)",
+          "oklch(63% 0.022 60)",
+          "oklch(75% 0.022 60)",
+          "oklch(87% 0.022 60)",
+          "oklch(95% 0.022 60)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Filing Rule",
+        "canonical": "oklch(72% 0.025 75)",
+        "tonalRamp": [
+          "oklch(15% 0.025 75)",
+          "oklch(27% 0.025 75)",
+          "oklch(39% 0.025 75)",
+          "oklch(51% 0.025 75)",
+          "oklch(63% 0.025 75)",
+          "oklch(75% 0.025 75)",
+          "oklch(87% 0.025 75)",
+          "oklch(95% 0.025 75)"
+        ]
+      },
+      "signal": {
+        "role": "primary",
+        "displayName": "Signal Coral",
+        "canonical": "oklch(61% 0.18 28)",
+        "tonalRamp": [
+          "oklch(15% 0.18 28)",
+          "oklch(27% 0.18 28)",
+          "oklch(39% 0.18 28)",
+          "oklch(51% 0.18 28)",
+          "oklch(63% 0.18 28)",
+          "oklch(75% 0.18 28)",
+          "oklch(87% 0.18 28)",
+          "oklch(95% 0.18 28)"
+        ]
+      },
+      "signal-deep": {
+        "role": "primary",
+        "displayName": "Deep Signal Coral",
+        "canonical": "oklch(48% 0.16 28)",
+        "tonalRamp": [
+          "oklch(15% 0.16 28)",
+          "oklch(27% 0.16 28)",
+          "oklch(39% 0.16 28)",
+          "oklch(51% 0.16 28)",
+          "oklch(63% 0.16 28)",
+          "oklch(75% 0.16 28)",
+          "oklch(87% 0.16 28)",
+          "oklch(95% 0.16 28)"
+        ]
+      },
+      "signal-ink": {
+        "role": "neutral",
+        "displayName": "Signal Ink",
+        "canonical": "oklch(16% 0.018 55)",
+        "tonalRamp": [
+          "oklch(15% 0.018 55)",
+          "oklch(27% 0.018 55)",
+          "oklch(39% 0.018 55)",
+          "oklch(51% 0.018 55)",
+          "oklch(63% 0.018 55)",
+          "oklch(75% 0.018 55)",
+          "oklch(87% 0.018 55)",
+          "oklch(95% 0.018 55)"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Focus Coral",
+        "canonical": "oklch(58% 0.21 28)",
+        "tonalRamp": [
+          "oklch(15% 0.21 28)",
+          "oklch(27% 0.21 28)",
+          "oklch(39% 0.21 28)",
+          "oklch(51% 0.21 28)",
+          "oklch(63% 0.21 28)",
+          "oklch(75% 0.21 28)",
+          "oklch(87% 0.21 28)",
+          "oklch(95% 0.21 28)"
+        ]
+      },
+      "disabled-foreground": {
+        "role": "neutral",
+        "displayName": "Disabled Foreground",
+        "canonical": "oklch(34% 0.015 55)",
+        "tonalRamp": [
+          "oklch(15% 0.015 55)",
+          "oklch(27% 0.015 55)",
+          "oklch(39% 0.015 55)",
+          "oklch(51% 0.015 55)",
+          "oklch(63% 0.015 55)",
+          "oklch(75% 0.015 55)",
+          "oklch(87% 0.015 55)",
+          "oklch(95% 0.015 55)"
+        ]
+      },
+      "disabled-surface": {
+        "role": "neutral",
+        "displayName": "Disabled Surface",
+        "canonical": "oklch(91% 0.022 80)",
+        "tonalRamp": [
+          "oklch(15% 0.022 80)",
+          "oklch(27% 0.022 80)",
+          "oklch(39% 0.022 80)",
+          "oklch(51% 0.022 80)",
+          "oklch(63% 0.022 80)",
+          "oklch(75% 0.022 80)",
+          "oklch(87% 0.022 80)",
+          "oklch(95% 0.022 80)"
+        ]
+      },
+      "disabled-border": {
+        "role": "neutral",
+        "displayName": "Disabled Border",
+        "canonical": "oklch(50% 0.018 60)",
+        "tonalRamp": [
+          "oklch(15% 0.018 60)",
+          "oklch(27% 0.018 60)",
+          "oklch(39% 0.018 60)",
+          "oklch(51% 0.018 60)",
+          "oklch(63% 0.018 60)",
+          "oklch(75% 0.018 60)",
+          "oklch(87% 0.018 60)",
+          "oklch(95% 0.018 60)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Case Display",
+        "purpose": "Case-title and guilty-verdict findings only."
+      },
+      "headline": {
+        "displayName": "Phase Headline",
+        "purpose": "Phase headings, question legends, and jail determinations."
+      },
+      "title": {
+        "displayName": "Charge Title",
+        "purpose": "Compact allegations and supporting findings."
+      },
+      "lead": {
+        "displayName": "Lead Copy",
+        "purpose": "Cover, verdict, and sincere copy that needs more presence."
+      },
+      "body": {
+        "displayName": "Case Body",
+        "purpose": "Readable running copy with a 65ch ceiling."
+      },
+      "label": {
+        "displayName": "Evidence Label",
+        "purpose": "Warnings, codes, stamps, status, controls, and short official metadata."
+      }
+    },
+    "shadows": [
+      {
+        "name": "control-press",
+        "value": "0.25rem 0.25rem 0 var(--color-signal-deep)",
+        "purpose": "Hard coral filing offset for the primary action."
+      },
+      {
+        "name": "paper-offset",
+        "value": "0.5rem 0.5rem 0 var(--color-rule)",
+        "purpose": "Hard paper separation for evidence sheets and fieldsets."
+      },
+      {
+        "name": "pressed-edge",
+        "value": "inset 0 -0.125rem 0 var(--color-ink)",
+        "purpose": "Physical pressed edge on the active bureau mark."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Opening sequence, response crossfade, and physical control release."
+      },
+      {
+        "name": "ease-in",
+        "value": "cubic-bezier(0.7, 0, 0.84, 0)",
+        "purpose": "Reserved inward state transition easing."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "Reserved symmetric state transition easing."
+      },
+      {
+        "name": "duration-micro",
+        "value": "120ms",
+        "purpose": "Button press feedback."
+      },
+      {
+        "name": "duration-short",
+        "value": "220ms",
+        "purpose": "Answer crossfade and bounded innocence dodge."
+      },
+      {
+        "name": "duration-long",
+        "value": "420ms",
+        "purpose": "Single opening choreography."
+      },
+      {
+        "name": "duration-stagger",
+        "value": "60ms",
+        "purpose": "Opening title and stamp sequencing."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "roomy-mobile",
+        "value": "40rem"
+      },
+      {
+        "name": "desktop-composition",
+        "value": "60rem"
+      },
+      {
+        "name": "wide-file",
+        "value": "90rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Security Banner",
+      "kind": "custom",
+      "refersTo": "security-banner",
+      "description": "The narrow breach notice that opens the classified case.",
+      "html": "<section class=\"ds-security-banner\" aria-label=\"Case security notice\"><span>UNAUTHORIZED ACCESS DETECTED</span><span>CASE 001</span></section>",
+      "css": ".ds-security-banner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-xs); min-height: var(--size-control); padding: var(--space-xs) var(--page-gutter); background: var(--color-signal); color: var(--color-signal-ink); font-family: var(--font-label); font-size: var(--text-label); font-weight: 700; letter-spacing: 0.04em; line-height: 1.2; text-transform: uppercase; } .ds-security-banner span { white-space: nowrap; }"
+    },
+    {
+      "name": "Bureau Header",
+      "kind": "nav",
+      "refersTo": "bureau-header",
+      "description": "A compact sticky brutal slab with bureau mark and suspect status.",
+      "html": "<header class=\"ds-bureau-header\"><a class=\"ds-bureau-mark\" href=\"#case-cover\">B.I.B.</a><span class=\"ds-case-status\">Suspect online</span></header>",
+      "css": ".ds-bureau-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: var(--size-header); padding: var(--space-xs) var(--page-gutter); border-bottom: var(--rule-heavy) solid var(--color-ink); background: var(--color-paper); color: var(--color-ink); } .ds-bureau-mark { display: inline-flex; align-items: center; justify-content: center; min-width: var(--size-control); min-height: var(--size-control); padding-inline: var(--space-xs); background: var(--color-paper); color: var(--color-ink); font-family: var(--font-display); font-size: 2rem; font-weight: 900; line-height: 1; text-decoration: none; } @media (hover: hover) and (pointer: fine) { .ds-bureau-mark:hover { background: var(--color-paper-deep); } } .ds-bureau-mark:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; } .ds-bureau-mark:active { box-shadow: inset 0 calc(var(--rule-heavy) * -1) 0 var(--color-ink); transform: translateY(var(--rule-heavy)); } .ds-case-status { color: var(--color-ink-soft); font-family: var(--font-label); font-size: var(--text-label); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }"
+    },
+    {
+      "name": "Primary Evidence Action",
+      "kind": "button",
+      "refersTo": "action-primary",
+      "description": "The single cover action that opens the evidence path.",
+      "html": "<a class=\"ds-action-primary\" href=\"#identity\">OPEN EVIDENCE ↓</a>",
+      "css": ".ds-action-primary { display: inline-flex; align-items: center; justify-content: center; min-height: var(--size-control); padding: var(--space-sm) var(--space-md); border: var(--rule-heavy) solid var(--color-ink); border-radius: var(--radius-control); background: var(--color-ink); color: var(--color-paper-light); box-shadow: var(--space-2xs) var(--space-2xs) 0 var(--color-signal-deep); font-family: var(--font-label); font-size: var(--text-label); font-weight: 700; line-height: 1; text-decoration: none; text-transform: uppercase; white-space: nowrap; transition: transform var(--dur-micro) var(--ease-out); } @media (hover: hover) and (pointer: fine) { .ds-action-primary:hover { transform: translateY(-1px); } } .ds-action-primary:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; } .ds-action-primary:active { box-shadow: var(--rule-hair) var(--rule-hair) 0 var(--color-signal-deep); transform: translateY(var(--space-2xs)); }"
+    },
+    {
+      "name": "Primary Appeal Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The ink-filled action that advances the deliberately biased release review.",
+      "html": "<button class=\"ds-button-primary\" type=\"button\">APPLY FOR RELEASE</button>",
+      "css": ".ds-button-primary { min-height: var(--size-control); padding: var(--space-sm) var(--space-md); border: var(--rule-heavy) solid var(--color-ink); border-radius: var(--radius-control); background: var(--color-ink); color: var(--color-paper-light); box-shadow: var(--space-2xs) var(--space-2xs) 0 var(--color-ink-soft); font-family: var(--font-label); font-size: var(--text-label); font-weight: 700; text-transform: uppercase; transition: transform var(--dur-micro) var(--ease-out); } @media (hover: hover) and (pointer: fine) { .ds-button-primary:hover { background: var(--color-ink-soft); } } .ds-button-primary:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; } .ds-button-primary:active { transform: translateY(var(--space-2xs)); } .ds-button-primary:disabled { border-color: var(--color-disabled-border); background: var(--color-disabled-surface); color: var(--color-disabled-foreground); box-shadow: none; cursor: not-allowed; }"
+    },
+    {
+      "name": "Innocence Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "The paper control that may dodge two pointer attempts inside its bounded area.",
+      "html": "<button class=\"ds-button-secondary\" type=\"button\">I AM INNOCENT</button>",
+      "css": ".ds-button-secondary { min-height: var(--size-control); padding: var(--space-sm) var(--space-md); border: var(--rule-heavy) solid var(--color-ink); border-radius: var(--radius-control); background: var(--color-paper-light); color: var(--color-ink); box-shadow: var(--space-2xs) var(--space-2xs) 0 var(--color-ink-soft); font-family: var(--font-label); font-size: var(--text-label); font-weight: 700; text-transform: uppercase; transition: transform var(--dur-short) var(--ease-out); } @media (hover: hover) and (pointer: fine) { .ds-button-secondary:hover { background: var(--color-paper-deep); } } .ds-button-secondary:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; } .ds-button-secondary:active { transform: translateY(var(--space-2xs)); } .ds-button-secondary:disabled { border-color: var(--color-disabled-border); background: var(--color-disabled-surface); color: var(--color-disabled-foreground); box-shadow: none; cursor: not-allowed; }"
+    },
+    {
+      "name": "Testimony Choice",
+      "kind": "input",
+      "refersTo": "choice",
+      "description": "A native radio choice with a full-width tactile evidence label.",
+      "html": "<label class=\"ds-choice\"><input type=\"radio\" name=\"testimony\"><span>No chance</span></label>",
+      "css": ".ds-choice { display: flex; align-items: center; gap: var(--space-sm); width: 100%; min-height: var(--size-control); padding: var(--space-xs); border: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-light); color: var(--color-ink); cursor: pointer; } @media (hover: hover) and (pointer: fine) { .ds-choice:hover { background: var(--color-paper-deep); } } .ds-choice:focus-within { outline: 3px solid var(--color-focus); outline-offset: 3px; } .ds-choice:active { background: var(--color-paper-deep); } .ds-choice input { width: 1.25rem; height: 1.25rem; flex: none; margin: 0; accent-color: var(--color-signal-deep); } .ds-choice span { white-space: nowrap; }"
+    },
+    {
+      "name": "Selected Testimony Choice",
+      "kind": "input",
+      "refersTo": "choice-selected",
+      "description": "The selected radio state, communicated by native state, weight, border, and color.",
+      "html": "<label class=\"ds-choice-selected\"><input type=\"radio\" name=\"testimony-selected\" checked><span>Absolutely</span></label>",
+      "css": ".ds-choice-selected { display: flex; align-items: center; gap: var(--space-sm); width: 100%; min-height: var(--size-control); padding: var(--space-xs); border: var(--rule-hair) solid var(--color-signal-deep); background: var(--color-paper-deep); color: var(--color-signal-deep); font-weight: 700; cursor: pointer; } .ds-choice-selected:focus-within { outline: 3px solid var(--color-focus); outline-offset: 3px; } .ds-choice-selected input { width: 1.25rem; height: 1.25rem; flex: none; margin: 0; accent-color: var(--color-signal-deep); } .ds-choice-selected span { white-space: nowrap; }"
+    },
+    {
+      "name": "Evidence Sheet",
+      "kind": "card",
+      "refersTo": "evidence-sheet",
+      "description": "The single crooked exhibit with redacted silhouette and evidence facts.",
+      "html": "<article class=\"ds-evidence-sheet\"><div class=\"ds-silhouette\" role=\"img\" aria-label=\"Redacted silhouette representing the suspect\"><span aria-hidden=\"true\"></span></div><dl><div><dt>Alias</dt><dd>Bandariyaaaaah</dd></div><div><dt>Known weakness</dt><dd>Ice cream</dd></div></dl></article>",
+      "css": ".ds-evidence-sheet { display: grid; gap: var(--space-xl); padding: var(--space-lg); border: var(--rule-heavy) solid var(--color-ink); background: var(--color-paper-light); color: var(--color-ink); box-shadow: var(--space-xs) var(--space-xs) 0 var(--color-rule); transform: rotate(-0.6deg); } .ds-silhouette { position: relative; display: grid; min-height: 14rem; place-items: end center; overflow: clip; border: var(--rule-heavy) solid var(--color-ink); background: var(--color-paper-deep); } .ds-silhouette::before { content: ''; position: absolute; top: 17%; width: 34%; aspect-ratio: 1; border-radius: 50%; background: var(--color-ink-soft); } .ds-silhouette::after { content: ''; position: absolute; bottom: -8%; width: 76%; height: 61%; border-radius: 46% 46% 0 0; background: var(--color-ink-soft); } .ds-silhouette span { position: absolute; z-index: 1; top: 47%; inset-inline: var(--space-sm); min-height: var(--space-xl); background: var(--color-ink); transform: rotate(-2deg); } .ds-evidence-sheet dl { margin: 0; } .ds-evidence-sheet dl > div { display: grid; grid-template-columns: minmax(5.5rem, 0.75fr) minmax(0, 1.25fr); gap: var(--space-sm); padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); } .ds-evidence-sheet dt { font-family: var(--font-label); font-size: var(--text-label); font-weight: 700; text-transform: uppercase; } .ds-evidence-sheet dd { margin: 0; font-weight: 600; }"
+    },
+    {
+      "name": "Guilty Verdict",
+      "kind": "custom",
+      "refersTo": "verdict-block",
+      "description": "The highest-contrast finding and final aggressive visual treatment.",
+      "html": "<section class=\"ds-verdict\"><p>FINAL DETERMINATION · NO APPEAL AVAILABLE</p><h2>GUILTY ON ALL COUNTS</h2><p>Continue sending reels for life.</p></section>",
+      "css": ".ds-verdict { padding: var(--space-2xl) var(--page-gutter); border-block: var(--rule-slab) solid var(--color-signal); background: var(--color-ink); color: var(--color-paper-light); } .ds-verdict > p:first-child { font-family: var(--font-label); font-size: var(--text-label); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; } .ds-verdict h2 { max-width: 9ch; margin-block: var(--space-lg); color: var(--color-signal); font-family: var(--font-display); font-size: var(--text-display); font-style: normal; font-weight: 900; letter-spacing: -0.025em; line-height: 1; text-transform: uppercase; } .ds-verdict > p:last-child { font-size: var(--text-lead); font-weight: 600; line-height: 1.6; }"
+    },
+    {
+      "name": "Sincerity Statement",
+      "kind": "custom",
+      "refersTo": "sincerity-statement",
+      "description": "The quiet paper-light ending with no interaction after the closing line.",
+      "html": "<footer class=\"ds-sincerity\"><p>WARNING · SINCERITY DETECTED · SYSTEM MALFUNCTION</p><h2>Unfortunately, being this annoying is not grounds for ending a friendship.</h2><p>THE CASE IS CLOSED. THE FRIENDSHIP IS NOT.</p></footer>",
+      "css": ".ds-sincerity { display: grid; gap: var(--space-lg); padding: var(--space-3xl) var(--page-gutter); border-top: var(--rule-heavy) solid var(--color-ink); background: var(--color-paper-light); color: var(--color-ink); } .ds-sincerity > p:first-child { color: var(--color-signal-deep); font-family: var(--font-label); font-size: var(--text-label); font-weight: 700; text-transform: uppercase; } .ds-sincerity h2 { max-width: 24ch; margin: 0; font-family: var(--font-display); font-size: var(--text-title); font-style: normal; font-weight: 700; line-height: 1.12; } .ds-sincerity > p:last-child { padding-top: var(--space-lg); border-top: var(--rule-heavy) solid var(--color-ink); font-family: var(--font-label); font-size: var(--text-label); font-weight: 700; text-transform: uppercase; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Government Case File Hijacked by an Affectionate Chaos Goblin",
+    "overview": "This is a private brand experience for one visitor holding a phone in one hand. It begins with the physical discipline of a government dossier, then lets affectionate chaos contaminate the evidence, the appeal process, and the verdict. The design stays legible and controlled even when the investigation becomes openly biased.\n\nThe system is tactile, theatrical, and mischievous. Warm manila surfaces, stamped condensed type, filing rules, redactions, and one crooked evidence sheet create the object. Coral behaves like an official warning mark, never a decorative wash. The final paper-light statement releases the visual pressure only after the dark verdict has landed.\n\nIt explicitly rejects generic corporate landing-page rhythm, AI-default gloss, and prank-page spectacle. The joke is the case file itself, so every visual move must strengthen that fiction or be removed.",
+    "keyCharacteristics": [
+      "A strict, numbered narrative rail with one deliberately rotated exhibit.",
+      "Left-biased hierarchy, compact official labels, and oversized condensed findings.",
+      "Warm paper layers, hard rules, and physical offset shadows instead of floating cards.",
+      "Sparse signal coral reserved for warnings, selections, focus, and verdict emphasis.",
+      "Mobile-first progressive disclosure that remains a complete readable story without JavaScript.",
+      "A final shift from aggressive verdict to calm, sincere friendship statement."
+    ],
+    "rules": [
+      {
+        "name": "The Rare Signal Rule",
+        "body": "Signal coral is evidence, not wallpaper. Keep it to narrow warnings, focus, selection, stamps, and the verdict headline.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dark-Surface Rule",
+        "body": "Every ink-dark surface explicitly switches its text to lifted paper or signal coral in the same component rule.",
+        "section": "colors"
+      },
+      {
+        "name": "The Roman Display Rule",
+        "body": "Headings are never italic. Emphasis comes from weight, size, rule work, and the rare coral signal.",
+        "section": "typography"
+      },
+      {
+        "name": "The Readable File Rule",
+        "body": "Body copy never drops below 1rem, and display line-height never drops below 1 on wrapping uppercase text.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper, Not Glass Rule",
+        "body": "Surfaces may overlap, rotate, or cast a hard offset. Blur, translucency, and decorative glass are forbidden.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do treat every joke as evidence in one coherent fictional investigation.",
+      "Do design for a phone held in one hand first, with 44px-minimum targets and one-line control labels.",
+      "Do keep body text at 1rem or larger, running copy within 65ch, and wrapping display text at line-height 1 or greater.",
+      "Do reserve signal coral for warnings, stamps, focus, selection, and the guilty verdict.",
+      "Do use only transform and opacity for motion, then provide a calm reduced-motion equivalent capped at 150ms.",
+      "Do preserve the exact narrative order and end all interaction before the sincere friendship statement."
+    ],
+    "donts": [
+      "Don't create generic corporate landing pages with a centered hero and repeated feature-card grid.",
+      "Don't use AI-default glassmorphism, gradient text, purple neon, or interchangeable rounded cards.",
+      "Don't make juvenile prank pages that rely on flashing screens, uncontrolled jump scares, or inaccessible motion.",
+      "Don't use public humiliation, cruel insults, sexual jokes, appearance-based jokes, or jokes that expose private information.",
+      "Don't make an overly sentimental friendship page that loses the mock-investigation premise before the ending.",
+      "Don't use pure black, pure white, decorative emoji, fake browser chrome, or fabricated realistic statistics.",
+      "Don't add a joke, moving control, surprise animation, fake error, or call to action after the final friendship line."
+    ]
+  }
+}
