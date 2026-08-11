@@ -48,6 +48,12 @@ typography:
     lineHeight: 1.6
     letterSpacing: "normal"
   label:
+    fontFamily: "Geist, Aptos, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 700
+    lineHeight: 1.4
+    letterSpacing: "0.04em"
+  outlier:
     fontFamily: "JetBrains Mono, Cascadia Mono, monospace"
     fontSize: "0.75rem"
     fontWeight: 700
@@ -68,7 +74,7 @@ components:
   security-banner:
     backgroundColor: "{colors.signal}"
     textColor: "{colors.signal-ink}"
-    typography: "{typography.label}"
+    typography: "{typography.outlier}"
     padding: "0.5rem clamp(0.75rem, 4vw, 2.5rem)"
     height: "2.75rem"
   bureau-header:
@@ -176,9 +182,9 @@ The palette is a warm filing cabinet of manila papers and brown-black ink, punct
 
 **Body Font:** Geist, with Aptos and sans-serif fallbacks
 
-**Label/Mono Font:** JetBrains Mono, with Cascadia Mono and monospace fallbacks
+**Outlier/Stamp Font:** JetBrains Mono, with Cascadia Mono and monospace fallbacks
 
-**Character:** Barlow Condensed supplies the overconfident bureaucracy, Geist keeps every joke readable on a phone, and JetBrains Mono turns short metadata into evidence labels. The three roles never trade jobs.
+**Character:** Barlow Condensed supplies the overconfident bureaucracy, Geist keeps every joke and interface label readable on a phone, and JetBrains Mono appears only as the security breach banner and suspicion stamp. The three faces never trade jobs.
 
 ### Hierarchy
 
@@ -187,11 +193,14 @@ The palette is a warm filing cabinet of manila papers and brown-black ink, punct
 - **Title** (`typography.title`): allegation headings and compact supporting findings.
 - **Lead** (`typography.lead`): cover deck, verdict sentence, and sincere body when the prose needs more presence.
 - **Body** (`typography.body`): all running copy, with a 65ch maximum measure.
-- **Label** (`typography.label`): case codes, warning text, stamps, status, controls, and closing notation; uppercase only in these short official fragments.
+- **Label** (`typography.label`): compact metadata, controls, and closing notation in the Geist body family.
+- **Outlier** (`typography.outlier`): the security breach banner and suspicion stamp only; never general metadata, controls, numerals, or closing notation.
 
 **The Roman Display Rule.** Headings are never italic. Emphasis comes from weight, size, rule work, and the rare coral signal.
 
 **The Readable File Rule.** Body copy never drops below 1rem, and display line-height never drops below 1 on wrapping uppercase text.
+
+**The Signature Outlier Rule.** JetBrains Mono is a deliberately scarce third face: it appears only in the security breach banner and suspicion stamp. Metadata, controls, labels, and numerals stay in the body or display families.
 
 ## Elevation
 
@@ -213,7 +222,7 @@ The component language is physical and official: hard boundaries, compact labels
 
 - **Shape:** a full-width narrow slab with no radius.
 - **Color:** signal coral with signal ink.
-- **Type:** the label role, uppercase and split between breach notice and case number.
+- **Type:** the outlier role, uppercase and split between breach notice and case number.
 - **Behavior:** one entrance with the opening sequence; no persistent animation.
 
 ### Bureau Header
@@ -226,7 +235,7 @@ The component language is physical and official: hard boundaries, compact labels
 ### Buttons and Primary Action
 
 - **Shape:** a tight 0.25rem control radius with at least 44px height.
-- **Primary:** stamped ink with lifted-paper label text and a coral hard offset.
+- **Primary:** stamped ink with lifted-paper label text in the body family and a coral hard offset.
 - **Secondary:** lifted paper with stamped ink and an ink-soft hard offset.
 - **States:** restrained hover, instant focus, physical active press, explicit disabled colors, and named loading, error, and success treatments.
 

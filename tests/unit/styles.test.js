@@ -18,6 +18,14 @@ describe('design system CSS', () => {
     expect(css).not.toMatch(/background-clip:\s*text|backdrop-filter:\s*blur|transition:\s*all|overflow-x:\s*hidden/i);
   });
 
+  it('reserves the third typeface for the breach banner and suspicion stamp only', () => {
+    expect(css).toContain('--font-outlier: "JetBrains Mono", "Cascadia Mono", monospace');
+    expect(css).not.toContain('--font-label:');
+    expect(css.match(/font-family:\s*var\(--font-outlier\)/g) ?? []).toHaveLength(2);
+    expect(css).toMatch(/\.security-banner\s*\{[^}]*font-family:\s*var\(--font-outlier\)/s);
+    expect(css).toMatch(/\.case-stamp\s*\{[^}]*font-family:\s*var\(--font-outlier\)/s);
+  });
+
   it('numbers every narrative phase without duplicating its visible heading number', () => {
     const phaseNumbers = [
       ['identity', '01'],

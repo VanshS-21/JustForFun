@@ -11,7 +11,7 @@
   padding-inline: var(--page-gutter);
   background-color: var(--color-signal);
   color: var(--color-signal-ink);
-  font-family: var(--font-label);
+  font-family: var(--font-outlier);
   font-size: var(--text-label);
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -70,7 +70,7 @@
   align-items: center;
   gap: var(--space-xs);
   color: var(--color-ink-soft);
-  font-family: var(--font-label);
+  font-family: var(--font-body);
   font-size: var(--text-label);
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -108,7 +108,7 @@
 .case-label {
   max-inline-size: none;
   color: var(--color-ink-soft);
-  font-family: var(--font-label);
+  font-family: var(--font-body);
   font-size: var(--text-label);
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -145,7 +145,7 @@
   border: var(--rule-slab) double var(--color-signal-deep);
   background-color: var(--color-paper);
   color: var(--color-signal-deep);
-  font-family: var(--font-label);
+  font-family: var(--font-outlier);
   font-size: var(--text-label);
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -168,7 +168,7 @@
   background-color: var(--color-ink);
   color: var(--color-paper-light);
   box-shadow: var(--space-2xs) var(--space-2xs) 0 var(--color-signal-deep);
-  font-family: var(--font-label);
+  font-family: var(--font-body);
   font-size: var(--text-label);
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -217,7 +217,7 @@
   border: var(--rule-heavy) solid var(--color-ink);
   background-color: var(--color-paper);
   color: var(--color-ink);
-  font-family: var(--font-label);
+  font-family: var(--font-display);
   font-size: var(--text-label);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -382,7 +382,7 @@
 
 .evidence-sheet dt {
   color: var(--color-ink-soft);
-  font-family: var(--font-label);
+  font-family: var(--font-body);
   font-size: var(--text-label);
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -418,7 +418,7 @@
   grid-column: 1;
   grid-row: 1 / span 4;
   color: var(--color-signal-deep);
-  font-family: var(--font-label);
+  font-family: var(--font-display);
   font-size: var(--text-label);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -448,7 +448,7 @@
   padding-block-start: var(--space-sm);
   border-block-start: var(--rule-hair) solid var(--color-signal-deep);
   color: var(--color-signal-deep);
-  font-family: var(--font-label);
+  font-family: var(--font-body);
   font-size: var(--text-label);
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -587,7 +587,7 @@ button {
   background-color: var(--color-paper-light);
   color: var(--color-ink);
   box-shadow: var(--space-2xs) var(--space-2xs) 0 var(--color-ink-soft);
-  font-family: var(--font-label);
+  font-family: var(--font-body);
   font-size: var(--text-label);
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -662,7 +662,7 @@ button[data-state="success"] {
 
 .verdict > p:first-child {
   color: var(--color-paper-light);
-  font-family: var(--font-label);
+  font-family: var(--font-body);
   font-size: var(--text-label);
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -700,7 +700,7 @@ button[data-state="success"] {
 
 .sincere-ending > p:first-child {
   color: var(--color-signal-deep);
-  font-family: var(--font-label);
+  font-family: var(--font-body);
   font-size: var(--text-label);
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -729,7 +729,7 @@ button[data-state="success"] {
   padding-block-start: var(--space-lg);
   border-block-start: var(--rule-heavy) solid var(--color-ink);
   color: var(--color-ink);
-  font-family: var(--font-label);
+  font-family: var(--font-body);
   font-size: var(--text-label);
   font-weight: 700;
   letter-spacing: 0.06em;

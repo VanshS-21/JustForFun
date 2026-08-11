@@ -94,7 +94,10 @@ async function waitForDeterministicFonts(page, width, network) {
       computedFamilies: {
         display: getComputedStyle(document.querySelector('h1')).fontFamily,
         body: getComputedStyle(document.body).fontFamily,
-        label: getComputedStyle(document.querySelector('.case-label')).fontFamily,
+        outlierBanner: getComputedStyle(document.querySelector('.security-banner')).fontFamily,
+        outlierStamp: getComputedStyle(document.querySelector('.case-stamp')).fontFamily,
+        metadata: getComputedStyle(document.querySelector('.case-label')).fontFamily,
+        control: getComputedStyle(document.querySelector('[data-open-case]')).fontFamily,
       },
     };
   }, FONT_PROBES);
@@ -107,6 +110,10 @@ async function waitForDeterministicFonts(page, width, network) {
     Geist: true,
     'JetBrains Mono': true,
   });
+  expect(fontState.computedFamilies.outlierBanner).toContain('JetBrains Mono');
+  expect(fontState.computedFamilies.outlierStamp).toContain('JetBrains Mono');
+  expect(fontState.computedFamilies.metadata).not.toContain('JetBrains Mono');
+  expect(fontState.computedFamilies.control).not.toContain('JetBrains Mono');
 
   return fontState;
 }
