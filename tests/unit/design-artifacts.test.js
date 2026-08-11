@@ -17,6 +17,13 @@ describe('documented design artifacts', () => {
       displayName: 'Signature Stamp',
       purpose: 'JetBrains Mono reserved for the security breach banner and suspicion stamp only.',
     });
+
+    const designRuleBody = design.match(/\*\*The Signature Outlier Rule\.\*\* ([^\r\n]+)/)?.[1];
+    const sidecarRuleBody = sidecar.narrative.rules.find(
+      (rule) => rule.name === 'The Signature Outlier Rule',
+    )?.body;
+    expect(designRuleBody).toBeDefined();
+    expect(sidecarRuleBody).toBe(designRuleBody);
   });
 
   it.each([
