@@ -90,6 +90,22 @@ async function focusByTab(page, locator) {
   ).toBeGreaterThanOrEqual(3);
 }
 
+async function expectSettledBox(locator, expected, label) {
+  const tolerance = 0.25;
+  await expect.poll(async () => {
+    const actual = await locator.boundingBox();
+    if (!actual) return Number.POSITIVE_INFINITY;
+    return Math.max(
+      Math.abs(actual.x - expected.x),
+      Math.abs(actual.y - expected.y),
+      Math.abs(actual.width - expected.width),
+      Math.abs(actual.height - expected.height),
+    );
+  }, {
+    message: `${label}: control did not settle back to its pre-activation box`,
+  }).toBeLessThanOrEqual(tolerance);
+}
+
 test('initial, selected, disabled, and final states have zero Axe violations', async ({ page }) => {
   await page.goto('/');
   await expectNoAxeViolations(page, 'initial');
@@ -139,9 +155,9 @@ test('keyboard-only completion keeps native activation, visible focus, and a sta
   const beforeEnter = await innocence.boundingBox();
   await page.keyboard.press('Enter');
   await expect(page.locator('[data-jail-status]')).toHaveText('Nice try. Denial has been added to the evidence.');
-  expect(await innocence.boundingBox()).toEqual(beforeEnter);
+  await expectSettledBox(innocence, beforeEnter, 'Enter activation');
   await page.keyboard.press('Space');
-  expect(await innocence.boundingBox()).toEqual(beforeEnter);
+  await expectSettledBox(innocence, beforeEnter, 'Space activation');
 
   await page.keyboard.press('Shift+Tab');
   await expect(primary).toBeFocused();

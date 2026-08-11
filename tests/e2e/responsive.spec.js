@@ -219,7 +219,9 @@ async function measureLayout(page) {
     const targets = [...document.querySelectorAll('a[href], button, fieldset label')]
       .filter(isVisible)
       .map(rectData);
-    const targetFailures = targets.filter((target) => target.height < 44 - 0.01);
+    const targetFailures = targets.filter((target) => (
+      target.width < 44 - tolerance || target.height < 44 - tolerance
+    ));
     const bureauMarkElement = document.querySelector('.bureau-mark');
     const bureauMarkStyle = getComputedStyle(bureauMarkElement);
     const bureauMark = {
@@ -280,6 +282,7 @@ async function measureLayout(page) {
       readableCount: readable.length,
       targetFailures,
       targetCount: targets.length,
+      minTargetWidth: Math.min(...targets.map((target) => target.width)),
       minTargetHeight: Math.min(...targets.map((target) => target.height)),
       bureauMark,
       wrappedInteractiveLabels,
@@ -306,7 +309,7 @@ function assertLayout(layout, width, state) {
     `${label}: body overflow ${JSON.stringify(layout.overflow)}`,
   ).toBeLessThanOrEqual(layout.overflow.bodyClient);
   expect.soft(layout.clippedReadable, `${label}: clipped readable content`).toEqual([]);
-  expect.soft(layout.targetFailures, `${label}: touch targets below 44px`).toEqual([]);
+  expect.soft(layout.targetFailures, `${label}: touch targets below 44x44px`).toEqual([]);
   expect.soft(layout.bureauMark.width, `${label}: B.I.B. width`).toBeGreaterThanOrEqual(44);
   expect.soft(layout.bureauMark.height, `${label}: B.I.B. height`).toBeGreaterThanOrEqual(44);
   expect.soft(layout.wrappedInteractiveLabels, `${label}: wrapped interactive labels`).toEqual([]);
@@ -369,6 +372,7 @@ for (const width of WIDTHS) {
       fontRequests: network.fontRequests.length,
       initial: {
         overflow: initial.overflow,
+        minTargetWidth: initial.minTargetWidth,
         minTargetHeight: initial.minTargetHeight,
         bureauMark: {
           width: initial.bureauMark.width,
@@ -385,6 +389,7 @@ for (const width of WIDTHS) {
       },
       completed: {
         overflow: completed.overflow,
+        minTargetWidth: completed.minTargetWidth,
         minTargetHeight: completed.minTargetHeight,
         bureauMark: {
           width: completed.bureauMark.width,
