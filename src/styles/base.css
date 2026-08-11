@@ -10,7 +10,7 @@ html {
   min-inline-size: 20rem;
   background-color: var(--color-paper);
   color: var(--color-ink);
-  scroll-padding-block-start: calc(var(--size-header) + var(--space-sm));
+  scroll-padding-block-start: calc(var(--size-header) + var(--space-sm) + var(--safe-area-top));
 }
 
 body {
@@ -139,6 +139,7 @@ button,
 
   .action,
   button,
+  .bureau-mark,
   [data-innocence] {
     transform: none !important;
   }

@@ -17,6 +17,9 @@
   --color-signal-deep: oklch(48% 0.16 28);
   --color-signal-ink: oklch(16% 0.018 55);
   --color-focus: oklch(58% 0.21 28);
+  --color-disabled-foreground: oklch(34% 0.015 55);
+  --color-disabled-surface: oklch(91% 0.022 80);
+  --color-disabled-border: oklch(50% 0.018 60);
 
   --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
   --font-body: "Geist", "Aptos", sans-serif;
@@ -38,8 +41,10 @@
   --text-display: clamp(3.5rem, 19vw, 6.5rem);
 
   --page-gutter: clamp(var(--space-sm), 4vw, var(--space-xl));
+  --safe-area-top: env(safe-area-inset-top, 0px);
   --size-control: 2.75rem;
   --size-header: 3.5rem;
+  --size-evidence-visual: 20rem;
   --radius-control: 0.25rem;
   --rule-hair: 0.0625rem;
   --rule-heavy: 0.125rem;

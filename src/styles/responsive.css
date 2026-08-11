@@ -73,6 +73,11 @@
     gap: var(--space-xl);
   }
 
+  .suspect-silhouette {
+    max-inline-size: none;
+    margin-inline: 0;
+  }
+
   .evidence-sheet dl {
     align-self: end;
     margin-block-start: 0;
@@ -124,7 +129,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .action:hover {
+  .action:not([aria-disabled="true"]):hover {
     transform: translateY(-1px);
   }
 
@@ -132,17 +137,17 @@
     transform: translateY(var(--space-2xs));
   }
 
-  fieldset label:not(:has(input:checked)):hover {
+  fieldset label:not(:has(input:checked)):not(:has(input:disabled)):hover {
     background-color: var(--color-paper-deep);
     color: var(--color-ink);
   }
 
-  [data-jail-primary]:hover {
+  [data-jail-primary]:not(:disabled):not([aria-disabled="true"]):hover {
     background-color: var(--color-ink-soft);
     color: var(--color-paper-light);
   }
 
-  [data-innocence]:hover {
+  [data-innocence]:not(:disabled):not([aria-disabled="true"]):hover {
     background-color: var(--color-paper-deep);
     color: var(--color-ink);
   }
