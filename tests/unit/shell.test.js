@@ -13,7 +13,7 @@ describe('document shell', () => {
   });
 
   it('keeps the complete approved fallback readable and accessible without JavaScript', () => {
-    expect(html.match(/<section/g)?.length).toBe(7);
+    expect(html.match(/<section id=/g)?.length).toBe(7);
     expect(html).toContain('<footer id="sincere-ending" class="sincere-ending" data-sincere-ending>');
 
     let previousRegionIndex = -1;

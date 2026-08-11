@@ -20,18 +20,16 @@ test.afterEach(async ({ page }) => {
   expect(diagnostics, diagnostics.join('\n')).toEqual([]);
 });
 
-async function expectNoSevereAxeViolations(page, label) {
+async function expectNoAxeViolations(page, label) {
   const results = await new AxeBuilder({ page }).analyze();
-  const counts = results.violations.reduce((totals, violation) => {
-    totals[violation.impact ?? 'unknown'] = (totals[violation.impact ?? 'unknown'] ?? 0) + 1;
-    return totals;
-  }, {});
-  console.log(`[axe] ${label}: ${JSON.stringify(counts)}`);
+  const inventory = results.violations.flatMap((violation) => violation.nodes.map((node) => ({
+    id: violation.id,
+    impact: violation.impact,
+    target: node.target,
+  })));
+  console.log(`[axe] ${label}: ${JSON.stringify(inventory)}`);
 
-  expect(
-    results.violations.filter((violation) => ['critical', 'serious'].includes(violation.impact)),
-    `${label}: ${results.violations.map(({ id, impact }) => `${impact}:${id}`).join(', ')}`,
-  ).toEqual([]);
+  expect(inventory, `${label}: ${JSON.stringify(inventory)}`).toEqual([]);
 }
 
 async function focusByTab(page, locator) {
@@ -42,37 +40,82 @@ async function focusByTab(page, locator) {
 
   await expect(locator).toBeFocused();
   const focusIndicator = await locator.evaluate((element) => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1;
+    canvas.height = 1;
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    const channels = (color) => {
+      context.clearRect(0, 0, 1, 1);
+      context.fillStyle = color;
+      context.fillRect(0, 0, 1, 1);
+      return [...context.getImageData(0, 0, 1, 1).data];
+    };
+    const luminance = ([red, green, blue]) => {
+      const linear = [red, green, blue].map((value) => {
+        const channel = value / 255;
+        return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+      });
+      return (0.2126 * linear[0]) + (0.7152 * linear[1]) + (0.0722 * linear[2]);
+    };
     const style = getComputedStyle(element);
-    return { style: style.outlineStyle, width: Number.parseFloat(style.outlineWidth) };
+    const outline = channels(style.outlineColor);
+    let adjacent = element.parentElement;
+    let adjacentColor;
+    while (adjacent) {
+      const candidate = getComputedStyle(adjacent).backgroundColor;
+      if (channels(candidate)[3] > 0) {
+        adjacentColor = candidate;
+        break;
+      }
+      adjacent = adjacent.parentElement;
+    }
+    adjacentColor ??= getComputedStyle(document.documentElement).getPropertyValue('--color-paper');
+    const outlineLuminance = luminance(outline);
+    const adjacentLuminance = luminance(channels(adjacentColor));
+    const contrast = (Math.max(outlineLuminance, adjacentLuminance) + 0.05)
+      / (Math.min(outlineLuminance, adjacentLuminance) + 0.05);
+    return {
+      style: style.outlineStyle,
+      width: Number.parseFloat(style.outlineWidth),
+      contrast,
+      outlineColor: style.outlineColor,
+      adjacentColor,
+    };
   });
   expect(focusIndicator.style).not.toBe('none');
   expect(focusIndicator.width).toBeGreaterThanOrEqual(3);
+  expect(
+    focusIndicator.contrast,
+    `focus ${focusIndicator.outlineColor} against ${focusIndicator.adjacentColor}`,
+  ).toBeGreaterThanOrEqual(3);
 }
 
-test('initial, selected, disabled, and final states have no serious Axe violations', async ({ page }) => {
+test('initial, selected, disabled, and final states have zero Axe violations', async ({ page }) => {
   await page.goto('/');
-  await expectNoSevereAxeViolations(page, 'initial');
+  await expectNoAxeViolations(page, 'initial');
 
   await page.getByRole('link', { name: /open evidence/i }).click();
   await page.getByRole('radio', { name: 'No chance' }).check();
-  await expectNoSevereAxeViolations(page, 'selected ice-cream radio');
+  await expectNoAxeViolations(page, 'selected ice-cream radio');
 
   await page.getByRole('button', { name: 'Apply for release' }).click();
   await page.getByRole('button', { name: 'File appeal' }).click();
   await page.getByRole('button', { name: 'Request final review' }).click();
   await expect(page.getByRole('button', { name: 'Final review complete' })).toBeDisabled();
   await expect(page.locator('[data-jail-status]')).toHaveText('Release revoked: ice cream discovered in possession.');
-  await expectNoSevereAxeViolations(page, 'disabled final appeal');
+  await expectNoAxeViolations(page, 'disabled final appeal');
 
   await page.getByRole('radio', { name: 'Because you love them' }).check();
   await page.getByRole('radio', { name: 'Absolutely' }).check();
   await expect(page.getByRole('heading', { name: 'GUILTY ON ALL COUNTS' })).toBeVisible();
-  await expectNoSevereAxeViolations(page, 'selected interrogation radios and final state');
+  await expectNoAxeViolations(page, 'selected interrogation radios and final state');
 });
 
 test('keyboard-only completion keeps native activation, visible focus, and a stationary innocence control', async ({ page }) => {
   await page.goto('/');
 
+  const bureauMark = page.getByRole('link', { name: 'B.I.B.' });
+  await focusByTab(page, bureauMark);
   const openEvidence = page.getByRole('link', { name: /open evidence/i });
   await focusByTab(page, openEvidence);
   await page.keyboard.press('Enter');
