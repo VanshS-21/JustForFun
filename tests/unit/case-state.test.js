@@ -16,6 +16,14 @@ describe('case state', () => {
     expect(normalizeState({ jailAttempt: 99, innocenceDodges: -4 })).toMatchObject({ jailAttempt: 3, innocenceDodges: 0 });
   });
 
+  it('caps appeals at three and dodges at two', () => {
+    let state = INITIAL_STATE;
+    for (let index = 0; index < 6; index += 1) state = caseReducer(state, { type: 'ADVANCE_JAIL' });
+    for (let index = 0; index < 6; index += 1) state = caseReducer(state, { type: 'DODGE_INNOCENCE' });
+
+    expect(state).toMatchObject({ jailAttempt: 3, innocenceDodges: 2 });
+  });
+
   it('preserves earlier answers when later answers change', () => {
     const ice = caseReducer(INITIAL_STATE, { type: 'ANSWER_ICE_CREAM', option: 'obviously' });
     const reels = caseReducer(ice, { type: 'ANSWER_REEL', option: 'public-service' });

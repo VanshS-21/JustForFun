@@ -1,5 +1,6 @@
 import { createCaseStore } from './state/storage.js';
 import { bindInterrogation } from './ui/interrogation.js';
+import { bindJailAppeal } from './ui/jail-appeal.js';
 import { createProgression } from './ui/progression.js';
 
 function getSessionStorage() {
@@ -7,6 +8,14 @@ function getSessionStorage() {
     return window.sessionStorage;
   } catch {
     return undefined;
+  }
+}
+
+function getReducedMotion() {
+  try {
+    return window.matchMedia?.('(prefers-reduced-motion: reduce)') ?? { matches: true };
+  } catch {
+    return { matches: true };
   }
 }
 
@@ -43,6 +52,9 @@ export function bootstrap(root = document.querySelector('#case-file')) {
     const store = createCaseStore({ storage: getSessionStorage() });
     const progression = createProgression({ root });
     cleanup.add(() => progression.disable());
+
+    const disposeJailAppeal = bindJailAppeal({ root, store, reducedMotion: getReducedMotion() });
+    cleanup.add(disposeJailAppeal);
 
     const disposeQuestions = bindInterrogation({ root, store });
     cleanup.add(disposeQuestions);

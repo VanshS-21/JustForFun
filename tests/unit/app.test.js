@@ -40,7 +40,7 @@ function radio(value) {
   return { value, matches: (selector) => selector === 'input[type="radio"]' };
 }
 
-function createRoot({ question, response, openCase, iceCream } = {}) {
+function createRoot({ question, response, openCase, iceCream, jailPrimary, innocence, jailStatus } = {}) {
   const nodes = {
     identity: createEventNode(),
     allegations: createEventNode(),
@@ -49,6 +49,9 @@ function createRoot({ question, response, openCase, iceCream } = {}) {
     interrogation: createEventNode(),
     verdict: createEventNode(),
     ending: createEventNode(),
+    jailPrimary: jailPrimary ?? createEventNode(),
+    innocence: innocence ?? createEventNode(),
+    jailStatus: jailStatus ?? createEventNode(),
   };
 
   return {
@@ -66,6 +69,9 @@ function createRoot({ question, response, openCase, iceCream } = {}) {
           '[data-phase="interrogation"]': nodes.interrogation,
           '[data-verdict]': nodes.verdict,
           '[data-sincere-ending]': nodes.ending,
+          '[data-jail-primary]': nodes.jailPrimary,
+          '[data-innocence]': nodes.innocence,
+          '[data-jail-status]': nodes.jailStatus,
         }[selector] ?? null;
       },
     },
@@ -109,18 +115,35 @@ it('continues with in-memory state when sessionStorage access throws', () => {
   });
 });
 
+it('uses a reduced-motion-safe fallback when matchMedia is unavailable', () => {
+  const openCase = createEventNode();
+  const { root, nodes } = createRoot({ openCase });
+
+  withWindow({ sessionStorage: memoryStorage }, () => {
+    const { store, dispose } = bootstrap(root);
+
+    expect(root.dataset.enhanced).toBe('true');
+    nodes.jailPrimary.emit('click');
+    expect(store.getState().jailAttempt).toBe(1);
+    dispose();
+  });
+});
+
 it('unwinds every installed resource when open-case listener setup fails', () => {
   const question = createEventNode();
   question.dataset.question = 'iceCream';
   const response = createEventNode({});
   const openCase = createEventNode({ afterAddError: new Error('open listener setup failed') });
   const iceCream = createEventNode({ onHidden: () => { throw new Error('stale subscription rendered'); } });
-  const { root } = createRoot({ question, response, openCase, iceCream });
+  const { root, nodes } = createRoot({ question, response, openCase, iceCream });
 
   withWindow({ sessionStorage: memoryStorage }, () => {
     expect(() => bootstrap(root)).toThrow('open listener setup failed');
 
     expect(question.listenerCount('change')).toBe(0);
+    expect(nodes.jailPrimary.listenerCount('click')).toBe(0);
+    expect(nodes.innocence.listenerCount('pointerdown')).toBe(0);
+    expect(nodes.innocence.listenerCount('click')).toBe(0);
     expect(openCase.listenerCount('click')).toBe(0);
     question.emit('change', { target: radio('obviously') });
     expect(response.textContent).toBe('');
@@ -134,13 +157,16 @@ it('unwinds every installed resource when the initial progression render fails',
   const response = createEventNode({});
   const openCase = createEventNode();
   const iceCream = createEventNode({ onHidden: () => { throw new Error('initial progression render failed'); } });
-  const { root } = createRoot({ question, response, openCase, iceCream });
+  const { root, nodes } = createRoot({ question, response, openCase, iceCream });
 
   withWindow({ sessionStorage: memoryStorage }, () => {
     expect(() => bootstrap(root)).toThrow('initial progression render failed');
 
     expect(root.dataset.enhanced).toBeUndefined();
     expect(question.listenerCount('change')).toBe(0);
+    expect(nodes.jailPrimary.listenerCount('click')).toBe(0);
+    expect(nodes.innocence.listenerCount('pointerdown')).toBe(0);
+    expect(nodes.innocence.listenerCount('click')).toBe(0);
     expect(openCase.listenerCount('click')).toBe(0);
     question.emit('change', { target: radio('obviously') });
     expect(response.textContent).toBe('');
@@ -155,7 +181,7 @@ it('idempotently disposes question, store, and open-case handlers', () => {
   const response = createEventNode();
   const openCase = createEventNode();
   const iceCream = createEventNode({ onHidden: () => { hiddenWrites += 1; } });
-  const { root } = createRoot({ question, response, openCase, iceCream });
+  const { root, nodes } = createRoot({ question, response, openCase, iceCream });
 
   withWindow({ sessionStorage: memoryStorage }, () => {
     const { store, dispose } = bootstrap(root);
@@ -165,6 +191,9 @@ it('idempotently disposes question, store, and open-case handlers', () => {
 
     expect(hiddenWrites).toBe(writesAfterDispose);
     expect(question.listenerCount('change')).toBe(0);
+    expect(nodes.jailPrimary.listenerCount('click')).toBe(0);
+    expect(nodes.innocence.listenerCount('pointerdown')).toBe(0);
+    expect(nodes.innocence.listenerCount('click')).toBe(0);
     expect(openCase.listenerCount('click')).toBe(0);
 
     question.emit('change', { target: radio('obviously') });
