@@ -25,6 +25,13 @@ async function openJailAppeal(page) {
   await page.getByRole('radio', { name: 'Obviously' }).check();
 }
 
+function dodgeOffset(button) {
+  return button.evaluate((element) => {
+    const transform = new DOMMatrixReadOnly(getComputedStyle(element).transform);
+    return { x: transform.m41, y: transform.m42 };
+  });
+}
+
 test('Anamika can reach the sincere ending', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: /open evidence/i }).click();
@@ -46,7 +53,7 @@ test('Anamika can reach the sincere ending', async ({ page }) => {
   await page.getByRole('radio', { name: 'Absolutely' }).check();
   await expect(page.locator('#interrogation [data-response="bandariya"]')).toHaveText('Case closed early.');
   await expect(page.getByRole('heading', { name: 'GUILTY ON ALL COUNTS' })).toBeVisible();
-  await expect(page.getByText('Anamika, jokes apart', { exact: false })).toBeVisible();
+  await expect(page.getByText('Anamika, jokes apart, I’m genuinely grateful for every reel, every ridiculous conversation, and all the chaos you bring into my life. You’ll always be my Bandariyaaaaah, and I’m lucky to call you my best friend.', { exact: true })).toBeVisible();
   await expect(page.getByText('THE CASE IS CLOSED. THE FRIENDSHIP IS NOT.', { exact: true })).toBeVisible();
   await expect(page.locator('#case-file > :last-child')).toHaveAttribute('id', 'sincere-ending');
   await expect(page.locator('#sincere-ending :is(a, button, input, select, textarea, [tabindex]:not([tabindex="-1"]), [contenteditable="true"])')).toHaveCount(0);
@@ -56,19 +63,21 @@ test('Anamika can reach the sincere ending', async ({ page }) => {
 test('the first two pointer dodge attempts suppress denial and the third records it', async ({ page }) => {
   await openJailAppeal(page);
 
-  const innocence = page.getByRole('button', { name: 'I am innocent' });
+  const innocence = () => page.getByRole('button', { name: 'I am innocent' });
   const jailStatus = page.locator('#jail-appeal [aria-live="polite"]');
   const initialStatus = 'Three reviews stand between the suspect and freedom.';
 
-  for (let attempt = 0; attempt < 2; attempt += 1) {
-    await innocence.dispatchEvent('pointerdown');
-    await innocence.dispatchEvent('click', { detail: 1 });
-    await expect(jailStatus).toHaveText(initialStatus);
-  }
+  await innocence().click();
+  await expect(jailStatus).toHaveText(initialStatus);
+  await expect.poll(() => dodgeOffset(innocence())).toEqual({ x: 16, y: -8 });
 
-  await innocence.dispatchEvent('pointerdown');
-  await innocence.dispatchEvent('click', { detail: 1 });
+  await innocence().click();
+  await expect(jailStatus).toHaveText(initialStatus);
+  await expect.poll(() => dodgeOffset(innocence())).toEqual({ x: -12, y: 10 });
+
+  await innocence().click();
   await expect(jailStatus).toHaveText('Nice try. Denial has been added to the evidence.');
+  await expect.poll(() => dodgeOffset(innocence())).toEqual({ x: -12, y: 10 });
 });
 
 test('refresh restores valid progress and rejects corrupt state', async ({ page }) => {
