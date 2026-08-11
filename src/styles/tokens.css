@@ -1,0 +1,57 @@
+/* Hallmark · macrostructure: Narrative Workflow · F4 knobs: numbering=case-phases, layout=vertical-stack, connector=solid-rail
+ * theme: custom · vibe: "classified dossier, affectionate chaos" · paper: oklch(94% 0.028 80) · accent: oklch(61% 0.18 28)
+ * display: Barlow Condensed · body: Geist · axes: light / display-condensed-bold / chromatic-terracotta
+ * genre: playful · nav: N7 Brutal Slab · footer: Ft5 Statement · studied: no · context: explicit
+ * Hallmark pre-emit critique: P5 H5 E4 S5 R5 V5
+ * contrast: pass (40-41) · slop: pass (applicable static gates) · mobile: source-audit pass; browser verification follows in Task 10
+ */
+:root {
+  --color-paper: oklch(94% 0.028 80);
+  --color-paper-deep: oklch(90% 0.035 78);
+  --color-paper-light: oklch(97% 0.018 82);
+  --color-ink: oklch(20% 0.018 55);
+  --color-ink-soft: oklch(36% 0.018 55);
+  --color-muted: oklch(50% 0.022 60);
+  --color-rule: oklch(72% 0.025 75);
+  --color-signal: oklch(61% 0.18 28);
+  --color-signal-deep: oklch(48% 0.16 28);
+  --color-signal-ink: oklch(16% 0.018 55);
+  --color-focus: oklch(58% 0.21 28);
+
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Geist", "Aptos", sans-serif;
+  --font-label: "JetBrains Mono", "Cascadia Mono", monospace;
+
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  --text-label: 0.75rem;
+  --text-body: 1rem;
+  --text-lead: 1.1875rem;
+  --text-title: clamp(2rem, 10vw, 3.15rem);
+  --text-display: clamp(3.5rem, 19vw, 6.5rem);
+
+  --page-gutter: clamp(var(--space-sm), 4vw, var(--space-xl));
+  --size-control: 2.75rem;
+  --size-header: 3.5rem;
+  --radius-control: 0.25rem;
+  --rule-hair: 0.0625rem;
+  --rule-heavy: 0.125rem;
+  --rule-slab: 0.25rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --dur-stagger: 60ms;
+  --z-base: 1;
+  --z-sticky: 200;
+}

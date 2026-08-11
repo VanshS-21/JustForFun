@@ -1,0 +1,149 @@
+/* Mobile-first enhancements: composition changes only when the content earns room. */
+@media (min-width: 40rem) {
+  .case-phase,
+  .verdict,
+  .sincere-ending {
+    padding-block-start: var(--space-2xl);
+  }
+
+  .case-cover {
+    padding-block: var(--space-2xl) var(--space-3xl);
+  }
+
+  .evidence-sheet {
+    transform: rotate(-1.2deg);
+  }
+
+  fieldset {
+    padding: var(--space-lg);
+  }
+
+  fieldset label {
+    padding-inline: var(--space-sm);
+  }
+}
+
+@media (min-width: 60rem) {
+  #case-file {
+    max-width: 72rem;
+    margin-inline: auto;
+  }
+
+  .case-cover {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr);
+    grid-template-areas:
+      "label stamp"
+      "title stamp"
+      "deck action";
+    align-items: end;
+    column-gap: var(--space-2xl);
+  }
+
+  .case-label {
+    grid-area: label;
+  }
+
+  .case-cover h1 {
+    grid-area: title;
+  }
+
+  .case-cover > p:not(.case-label) {
+    grid-area: deck;
+  }
+
+  .case-stamp {
+    grid-area: stamp;
+    align-self: center;
+    justify-self: start;
+  }
+
+  .case-cover .action {
+    grid-area: action;
+    justify-self: start;
+  }
+
+  .case-phase {
+    padding-inline-start: var(--space-xl);
+  }
+
+  .evidence-sheet {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: var(--space-xl);
+  }
+
+  .evidence-sheet dl {
+    align-self: end;
+    margin-block-start: 0;
+  }
+
+  .charges article {
+    grid-template-columns: minmax(4.5rem, 0.25fr) minmax(12rem, 0.75fr) minmax(0, 1.2fr);
+    gap: var(--space-md) var(--space-xl);
+  }
+
+  .charges h3 {
+    grid-column: 2;
+  }
+
+  .charges p {
+    grid-column: 3;
+  }
+
+  .jail-actions {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-block-size: 7rem;
+  }
+
+  #interrogation fieldset {
+    max-inline-size: 48rem;
+  }
+
+  #interrogation fieldset:nth-of-type(2) {
+    margin-inline-start: var(--space-xl);
+  }
+
+  .sincere-ending h2 {
+    max-inline-size: 30ch;
+  }
+}
+
+@media (min-width: 90rem) {
+  #case-file {
+    max-width: 80rem;
+  }
+
+  .case-phase {
+    padding-block: var(--space-3xl);
+  }
+
+  .case-phase p {
+    max-width: 65ch;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .action:hover {
+    transform: translateY(-1px);
+  }
+
+  .action:active {
+    transform: translateY(var(--space-2xs));
+  }
+
+  fieldset label:not(:has(input:checked)):hover {
+    background-color: var(--color-paper-deep);
+    color: var(--color-ink);
+  }
+
+  [data-jail-primary]:hover {
+    background-color: var(--color-ink-soft);
+    color: var(--color-paper-light);
+  }
+
+  [data-innocence]:hover {
+    background-color: var(--color-paper-deep);
+    color: var(--color-ink);
+  }
+}

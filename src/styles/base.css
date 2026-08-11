@@ -1,0 +1,149 @@
+/* Base contract: mobile safety, typography, controls, and progressive enhancement. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip;
+  min-inline-size: 20rem;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  scroll-padding-block-start: calc(var(--size-header) + var(--space-sm));
+}
+
+body {
+  overflow-x: clip;
+  min-inline-size: 20rem;
+  min-block-size: 100%;
+  margin: 0;
+  padding-block-end: env(safe-area-inset-bottom);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-synthesis: none;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input {
+  color: var(--color-ink);
+  font: inherit;
+}
+
+button,
+input,
+label {
+  -webkit-tap-highlight-color: var(--color-paper-deep);
+}
+
+h1,
+h2,
+h3,
+legend {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 800;
+}
+
+p,
+dl,
+dd,
+ul {
+  margin: 0;
+}
+
+p,
+li,
+dd {
+  overflow-wrap: break-word;
+}
+
+p {
+  max-inline-size: 65ch;
+}
+
+a {
+  color: var(--color-ink);
+}
+
+fieldset {
+  min-inline-size: 0;
+}
+
+.action,
+button,
+label {
+  min-height: 44px;
+}
+
+.action,
+button,
+.bureau-mark {
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.fallback-only {
+  margin-block-start: var(--space-md);
+  padding-inline-start: var(--space-lg);
+  color: var(--color-ink-soft);
+  font-size: var(--text-body);
+}
+
+#case-file[data-enhanced="true"] .fallback-only {
+  display: none;
+}
+
+[data-response] {
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+
+[data-response].is-updating {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 150ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 150ms !important;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .security-banner,
+  .case-cover h1,
+  .case-stamp {
+    animation: none !important;
+  }
+
+  .action,
+  button,
+  [data-innocence] {
+    transform: none !important;
+  }
+
+  [data-response] {
+    transition-property: opacity;
+  }
+}
