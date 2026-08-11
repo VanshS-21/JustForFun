@@ -100,43 +100,94 @@ describe('jail appeal binding', () => {
     expect(status.textContent).toBe(REVOCATION);
   });
 
-  it('dodges only the first two pointer attempts and leaves keyboard clicks stationary', () => {
+  it('suppresses only the pointer-origin clicks that follow the first two dodges', () => {
     const { root, innocence, status } = createJailRoot();
     const store = createCaseStore({ storage: undefined });
     bindJailAppeal({ root, store, reducedMotion: { matches: false } });
 
-    const firstPointer = { preventDefault: vi.fn() };
+    const firstPointer = { preventDefault: vi.fn(), stopPropagation: vi.fn() };
     innocence.emit('pointerdown', firstPointer);
     expect(firstPointer.preventDefault).toHaveBeenCalledOnce();
     expect(innocence.style.getPropertyValue('--dodge-x')).toBe('16px');
     expect(innocence.style.getPropertyValue('--dodge-y')).toBe('-8px');
     expect(store.getState().innocenceDodges).toBe(1);
+    const firstClick = { detail: 1, preventDefault: vi.fn(), stopPropagation: vi.fn() };
+    innocence.emit('click', firstClick);
+    expect(firstClick.preventDefault).toHaveBeenCalledOnce();
+    expect(firstClick.stopPropagation).toHaveBeenCalledOnce();
+    expect(status.textContent).toBe('Three reviews stand between the suspect and freedom.');
 
-    const secondPointer = { preventDefault: vi.fn() };
+    const secondPointer = { preventDefault: vi.fn(), stopPropagation: vi.fn() };
     innocence.emit('pointerdown', secondPointer);
     expect(secondPointer.preventDefault).toHaveBeenCalledOnce();
     expect(innocence.style.getPropertyValue('--dodge-x')).toBe('-12px');
     expect(innocence.style.getPropertyValue('--dodge-y')).toBe('10px');
     expect(store.getState().innocenceDodges).toBe(2);
+    const secondClick = { detail: 1, preventDefault: vi.fn(), stopPropagation: vi.fn() };
+    innocence.emit('click', secondClick);
+    expect(secondClick.preventDefault).toHaveBeenCalledOnce();
+    expect(secondClick.stopPropagation).toHaveBeenCalledOnce();
+    expect(status.textContent).toBe('Three reviews stand between the suspect and freedom.');
 
-    const thirdPointer = { preventDefault: vi.fn() };
+    const thirdPointer = { preventDefault: vi.fn(), stopPropagation: vi.fn() };
     innocence.emit('pointerdown', thirdPointer);
     expect(thirdPointer.preventDefault).not.toHaveBeenCalled();
     expect(innocence.style.getPropertyValue('--dodge-x')).toBe('-12px');
     expect(innocence.style.getPropertyValue('--dodge-y')).toBe('10px');
     expect(store.getState().innocenceDodges).toBe(2);
 
-    innocence.emit('click');
+    const thirdClick = { detail: 1, preventDefault: vi.fn(), stopPropagation: vi.fn() };
+    innocence.emit('click', thirdClick);
+    expect(thirdClick.preventDefault).not.toHaveBeenCalled();
+    expect(thirdClick.stopPropagation).not.toHaveBeenCalled();
     expect(status.textContent).toBe('Nice try. Denial has been added to the evidence.');
 
     const keyboardRoot = createJailRoot();
     const keyboardStore = createCaseStore({ storage: undefined });
     bindJailAppeal({ root: keyboardRoot.root, store: keyboardStore, reducedMotion: { matches: false } });
-    keyboardRoot.innocence.emit('click');
-    expect(keyboardRoot.innocence.style.getPropertyValue('--dodge-x')).toBe('');
-    expect(keyboardRoot.innocence.style.getPropertyValue('--dodge-y')).toBe('');
-    expect(keyboardStore.getState().innocenceDodges).toBe(0);
+    keyboardRoot.innocence.emit('pointerdown', { preventDefault: vi.fn(), stopPropagation: vi.fn() });
+    const keyboardClick = { detail: 0, preventDefault: vi.fn(), stopPropagation: vi.fn() };
+    keyboardRoot.innocence.emit('click', keyboardClick);
+    expect(keyboardClick.preventDefault).not.toHaveBeenCalled();
+    expect(keyboardClick.stopPropagation).not.toHaveBeenCalled();
+    expect(keyboardRoot.innocence.style.getPropertyValue('--dodge-x')).toBe('16px');
+    expect(keyboardRoot.innocence.style.getPropertyValue('--dodge-y')).toBe('-8px');
+    expect(keyboardStore.getState().innocenceDodges).toBe(1);
     expect(keyboardRoot.status.textContent).toBe('Nice try. Denial has been added to the evidence.');
+  });
+
+  it('clears a missed suppression before keyboard and third-attempt pointer activation', () => {
+    const keyboardRoot = createJailRoot();
+    bindJailAppeal({
+      root: keyboardRoot.root,
+      store: createCaseStore({ storage: undefined }),
+      reducedMotion: { matches: false },
+    });
+
+    keyboardRoot.innocence.emit('pointerdown', { preventDefault: vi.fn() });
+    const keyboardClick = { detail: 0, preventDefault: vi.fn(), stopPropagation: vi.fn() };
+    keyboardRoot.innocence.emit('click', keyboardClick);
+    const laterPointerClick = { detail: 1, preventDefault: vi.fn(), stopPropagation: vi.fn() };
+    keyboardRoot.innocence.emit('click', laterPointerClick);
+
+    expect(keyboardClick.preventDefault).not.toHaveBeenCalled();
+    expect(keyboardClick.stopPropagation).not.toHaveBeenCalled();
+    expect(laterPointerClick.preventDefault).not.toHaveBeenCalled();
+    expect(laterPointerClick.stopPropagation).not.toHaveBeenCalled();
+
+    const thirdAttemptRoot = createJailRoot();
+    const thirdAttemptStore = createCaseStore({ storage: undefined });
+    bindJailAppeal({ root: thirdAttemptRoot.root, store: thirdAttemptStore, reducedMotion: { matches: false } });
+    thirdAttemptRoot.innocence.emit('pointerdown', { preventDefault: vi.fn() });
+    thirdAttemptRoot.innocence.emit('pointerdown', { preventDefault: vi.fn() });
+    thirdAttemptRoot.innocence.emit('pointerdown', { preventDefault: vi.fn() });
+    const thirdClick = { detail: 1, preventDefault: vi.fn(), stopPropagation: vi.fn() };
+    thirdAttemptRoot.innocence.emit('click', thirdClick);
+
+    expect(thirdAttemptStore.getState().innocenceDodges).toBe(2);
+    expect(thirdClick.preventDefault).not.toHaveBeenCalled();
+    expect(thirdClick.stopPropagation).not.toHaveBeenCalled();
+    expect(thirdAttemptRoot.status.textContent).toBe('Nice try. Denial has been added to the evidence.');
   });
 
   it('uses reduced-motion safe behavior and resolves the final status without delay', () => {

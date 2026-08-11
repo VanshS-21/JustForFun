@@ -16,6 +16,7 @@ export function bindJailAppeal({ root, store, reducedMotion }) {
   const disposers = [];
   let disposed = false;
   let revocationTimer;
+  let suppressPointerClick = false;
 
   const renderRestoredState = () => {
     const { jailAttempt } = store.getState();
@@ -47,17 +48,31 @@ export function bindJailAppeal({ root, store, reducedMotion }) {
     if (disposed) return;
 
     const { innocenceDodges } = store.getState();
-    if (isReducedMotion(reducedMotion) || innocenceDodges >= OFFSETS.length) return;
+    if (isReducedMotion(reducedMotion) || innocenceDodges >= OFFSETS.length) {
+      suppressPointerClick = false;
+      return;
+    }
 
     event.preventDefault();
     const offset = OFFSETS[innocenceDodges];
     innocence.style.setProperty('--dodge-x', `${offset.x}px`);
     innocence.style.setProperty('--dodge-y', `${offset.y}px`);
     store.dispatch({ type: 'DODGE_INNOCENCE' });
+    suppressPointerClick = true;
   };
 
-  const onInnocence = () => {
-    if (!disposed) status.textContent = 'Nice try. Denial has been added to the evidence.';
+  const onInnocence = (event) => {
+    if (disposed) return;
+
+    if (suppressPointerClick && event?.detail > 0) {
+      suppressPointerClick = false;
+      event.preventDefault?.();
+      event.stopPropagation?.();
+      return;
+    }
+
+    suppressPointerClick = false;
+    status.textContent = 'Nice try. Denial has been added to the evidence.';
   };
 
   const dispose = () => {
