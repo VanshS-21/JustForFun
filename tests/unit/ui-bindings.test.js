@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { INITIAL_STATE } from '../../src/state/case-state.js';
+import { createCaseStore } from '../../src/state/storage.js';
 import { bindInterrogation } from '../../src/ui/interrogation.js';
 import { createProgression } from '../../src/ui/progression.js';
 
@@ -39,45 +40,68 @@ function radio(value) {
 }
 
 describe('interrogation binding', () => {
-  it('writes the mapped response and dispatches the selected radio option', () => {
-    const question = createEventNode({ dataset: { question: 'iceCream' } });
-    const response = createEventNode({ hidden: true });
-    const events = [];
-    const root = createRoot({ questions: [question], nodes: { '[data-response="iceCream"]': response } });
+  it('maps every radio question through the real case store', () => {
+    const questions = {
+      iceCream: createEventNode({ dataset: { question: 'iceCream' } }),
+      reels: createEventNode({ dataset: { question: 'reels' } }),
+      bandariya: createEventNode({ dataset: { question: 'bandariya' } }),
+    };
+    const responses = {
+      iceCream: createEventNode({ hidden: true }),
+      reels: createEventNode({ hidden: true }),
+      bandariya: createEventNode({ hidden: true }),
+    };
+    const root = createRoot({
+      questions: Object.values(questions),
+      nodes: {
+        '[data-response="iceCream"]': responses.iceCream,
+        '[data-response="reels"]': responses.reels,
+        '[data-response="bandariya"]': responses.bandariya,
+      },
+    });
+    const store = createCaseStore({ storage: undefined });
 
-    bindInterrogation({ root, store: { dispatch: (event) => events.push(event) } });
-    question.emit('change', { target: radio('obviously') });
+    bindInterrogation({ root, store });
+    questions.iceCream.emit('change', { target: radio('obviously') });
+    questions.reels.emit('change', { target: radio('public-service') });
+    questions.bandariya.emit('change', { target: radio('absolutely') });
 
-    expect(response).toMatchObject({ textContent: 'Confidence detected. Evidence not detected.', hidden: false });
-    expect(events).toEqual([{ type: 'ANSWER_ICE_CREAM', option: 'obviously' }]);
+    expect(responses.iceCream).toMatchObject({ textContent: 'Confidence detected. Evidence not detected.', hidden: false });
+    expect(responses.reels).toMatchObject({ textContent: 'An unlicensed public service.', hidden: false });
+    expect(responses.bandariya).toMatchObject({ textContent: 'Case closed early.', hidden: false });
+    expect(store.getState()).toMatchObject({
+      iceCreamAnswer: 'obviously',
+      reelAnswer: 'public-service',
+      bandariyaAnswer: 'absolutely',
+    });
   });
 
   it('ignores unrelated events and non-radio change targets', () => {
     const question = createEventNode({ dataset: { question: 'iceCream' } });
     const response = createEventNode({ hidden: true });
-    const events = [];
     const root = createRoot({ questions: [question], nodes: { '[data-response="iceCream"]': response } });
+    const store = createCaseStore({ storage: undefined });
 
-    bindInterrogation({ root, store: { dispatch: (event) => events.push(event) } });
+    bindInterrogation({ root, store });
     question.emit('click', { target: radio('obviously') });
     question.emit('change', { target: { matches: () => false, value: 'obviously' } });
 
     expect(response).toMatchObject({ textContent: '', hidden: true });
-    expect(events).toEqual([]);
+    expect(store.getState()).toEqual(INITIAL_STATE);
   });
 
   it('removes its change handlers when disposed', () => {
     const question = createEventNode({ dataset: { question: 'iceCream' } });
     const response = createEventNode({ hidden: true });
-    const events = [];
     const root = createRoot({ questions: [question], nodes: { '[data-response="iceCream"]': response } });
+    const store = createCaseStore({ storage: undefined });
 
-    const dispose = bindInterrogation({ root, store: { dispatch: (event) => events.push(event) } });
+    const dispose = bindInterrogation({ root, store });
     dispose();
     question.emit('change', { target: radio('no-chance') });
 
     expect(response).toMatchObject({ textContent: '', hidden: true });
-    expect(events).toEqual([]);
+    expect(store.getState()).toEqual(INITIAL_STATE);
   });
 });
 

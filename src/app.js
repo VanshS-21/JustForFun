@@ -2,26 +2,70 @@ import { createCaseStore } from './state/storage.js';
 import { bindInterrogation } from './ui/interrogation.js';
 import { createProgression } from './ui/progression.js';
 
-export function bootstrap(root = document.querySelector('#case-file')) {
-  const store = createCaseStore({ storage: window.sessionStorage });
-  const progression = createProgression({ root });
-  const disposeQuestions = bindInterrogation({ root, store });
-  const unsubscribe = store.subscribe((state) => progression.render(state));
-  const openCase = root.querySelector('[data-open-case]');
-  const onOpenCase = () => store.dispatch({ type: 'OPEN_CASE' });
+function getSessionStorage() {
+  try {
+    return window.sessionStorage;
+  } catch {
+    return undefined;
+  }
+}
 
-  openCase.addEventListener('click', onOpenCase);
-  progression.enable(store.getState());
+function createCleanupStack() {
+  const disposers = [];
+  let disposed = false;
 
   return {
-    store,
+    add(dispose) {
+      disposers.push(dispose);
+    },
     dispose() {
-      disposeQuestions();
-      unsubscribe();
-      openCase.removeEventListener('click', onOpenCase);
-      progression.disable();
+      if (disposed) return;
+      disposed = true;
+
+      let cleanupError;
+      while (disposers.length) {
+        try {
+          disposers.pop()();
+        } catch (error) {
+          cleanupError ??= error;
+        }
+      }
+
+      if (cleanupError) throw cleanupError;
     },
   };
+}
+
+export function bootstrap(root = document.querySelector('#case-file')) {
+  const cleanup = createCleanupStack();
+
+  try {
+    const store = createCaseStore({ storage: getSessionStorage() });
+    const progression = createProgression({ root });
+    cleanup.add(() => progression.disable());
+
+    const disposeQuestions = bindInterrogation({ root, store });
+    cleanup.add(disposeQuestions);
+
+    const unsubscribe = store.subscribe((state) => progression.render(state));
+    cleanup.add(unsubscribe);
+
+    const openCase = root.querySelector('[data-open-case]');
+    const onOpenCase = () => store.dispatch({ type: 'OPEN_CASE' });
+    cleanup.add(() => openCase.removeEventListener('click', onOpenCase));
+    openCase.addEventListener('click', onOpenCase);
+
+    progression.enable(store.getState());
+
+    return { store, dispose: () => cleanup.dispose() };
+  } catch (error) {
+    try {
+      cleanup.dispose();
+    } catch {
+      // Preserve the setup failure for the fail-open caller.
+    }
+    throw error;
+  }
 }
 
 if (typeof document !== 'undefined') {
