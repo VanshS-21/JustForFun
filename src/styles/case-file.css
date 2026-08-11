@@ -318,54 +318,17 @@
   transform: rotate(1.5deg);
 }
 
-.suspect-silhouette {
-  position: relative;
-  isolation: isolate;
-  display: grid;
+.suspect-photo {
+  display: block;
   inline-size: 100%;
   max-inline-size: var(--size-evidence-visual);
   min-block-size: 14rem;
   margin-inline: auto;
   aspect-ratio: 4 / 5;
-  place-items: end center;
   overflow: clip;
   border: var(--rule-heavy) solid var(--color-ink);
-  background-color: var(--color-paper-deep);
-  color: var(--color-paper-light);
-}
-
-.suspect-silhouette::before {
-  content: "";
-  position: absolute;
-  inset-block-start: 17%;
-  inline-size: 34%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background-color: var(--color-ink-soft);
-}
-
-.suspect-silhouette::after {
-  content: "";
-  position: absolute;
-  inset-block-end: -8%;
-  inline-size: 76%;
-  block-size: 61%;
-  border-radius: 46% 46% 0 0;
-  background-color: var(--color-ink-soft);
-}
-
-.suspect-silhouette span {
-  position: absolute;
-  z-index: var(--z-base);
-  inset-block-start: 47%;
-  inset-inline: var(--space-sm);
-  display: grid;
-  min-block-size: var(--space-xl);
-  place-items: center;
-  padding-inline: var(--space-xs);
-  background-color: var(--color-ink);
-  color: var(--color-paper-light);
-  transform: rotate(-2deg);
+  object-fit: cover;
+  object-position: 58% 28%;
 }
 
 .evidence-sheet dl {

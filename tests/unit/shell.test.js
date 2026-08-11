@@ -55,7 +55,7 @@ describe('document shell', () => {
       for (const response of responses) expect(html).toContain(response);
     }
 
-    expect(html).toContain('<div class="suspect-silhouette" role="img" aria-label="Redacted silhouette representing the suspect">');
+    expect(html).toContain('<img class="suspect-photo" src="./bandriya.jpeg" alt="The very suspicious subject of this case file">');
     expect(html).toContain('GUILTY ON ALL COUNTS');
     expect(html).toContain('Continue sending reels for life, remain obsessed with ice cream, and tolerate being called Bandariyaaaaah forever.');
 

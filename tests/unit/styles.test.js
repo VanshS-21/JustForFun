@@ -72,8 +72,9 @@ describe('design system CSS', () => {
   });
 
   it('caps the single-column evidence visual before the desktop split', () => {
-    expect(css).toMatch(/\.suspect-silhouette\s*\{[^}]*max-inline-size:\s*var\(/s);
-    expect(css).toMatch(/\.suspect-silhouette\s*\{[^}]*margin-inline:\s*auto/s);
+    expect(css).toMatch(/\.suspect-photo\s*\{[^}]*max-inline-size:\s*var\(/s);
+    expect(css).toMatch(/\.suspect-photo\s*\{[^}]*margin-inline:\s*auto/s);
+    expect(css).toMatch(/\.suspect-photo\s*\{[^}]*object-fit:\s*cover/s);
   });
 
   it('shares the safe-area inset between sticky and scroll geometry', () => {
