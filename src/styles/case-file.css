@@ -46,11 +46,12 @@
   justify-content: center;
   min-inline-size: var(--size-control);
   min-block-size: var(--size-control);
+  block-size: calc(var(--size-control) + var(--rule-heavy));
   padding-inline: var(--space-xs);
   background-color: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-display);
-  font-size: var(--text-title);
+  font-size: min(var(--text-title), calc(var(--size-control) - var(--space-2xs)));
   font-weight: 900;
   letter-spacing: 0.04em;
   line-height: 0.8;
