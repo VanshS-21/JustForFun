@@ -20,6 +20,9 @@ function createEventNode({ dataset = {}, hidden = false } = {}) {
     emit(type, event = {}) {
       listeners.get(type)?.(event);
     },
+    listenerCount(type) {
+      return listeners.has(type) ? 1 : 0;
+    },
   };
 }
 
@@ -98,9 +101,32 @@ describe('interrogation binding', () => {
 
     const dispose = bindInterrogation({ root, store });
     dispose();
+    dispose();
     question.emit('change', { target: radio('no-chance') });
 
+    expect(question.listenerCount('change')).toBe(0);
     expect(response).toMatchObject({ textContent: '', hidden: true });
+    expect(store.getState()).toEqual(INITIAL_STATE);
+  });
+
+  it('unwinds earlier bindings when a later fieldset cannot be registered', () => {
+    const iceCream = createEventNode({ dataset: { question: 'iceCream' } });
+    const reels = createEventNode({ dataset: { question: 'reels' } });
+    const iceCreamResponse = createEventNode({ hidden: true });
+    const nodes = { '[data-response="iceCream"]': iceCreamResponse };
+    Object.defineProperty(nodes, '[data-response="reels"]', {
+      get() {
+        throw new Error('reels response lookup failed');
+      },
+    });
+    const root = createRoot({ questions: [iceCream, reels], nodes });
+    const store = createCaseStore({ storage: undefined });
+
+    expect(() => bindInterrogation({ root, store })).toThrow('reels response lookup failed');
+    expect(iceCream.listenerCount('change')).toBe(0);
+
+    iceCream.emit('change', { target: radio('obviously') });
+    expect(iceCreamResponse).toMatchObject({ textContent: '', hidden: true });
     expect(store.getState()).toEqual(INITIAL_STATE);
   });
 });

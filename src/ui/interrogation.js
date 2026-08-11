@@ -8,21 +8,40 @@ const EVENTS = Object.freeze({
 
 export function bindInterrogation({ root, store }) {
   const disposers = [];
+  let disposed = false;
 
-  root.querySelectorAll('[data-question]').forEach((fieldset) => {
-    const id = fieldset.dataset.question;
-    const response = root.querySelector(`[data-response="${id}"]`);
-    const onChange = (event) => {
-      if (!event.target.matches('input[type="radio"]')) return;
+  const dispose = () => {
+    if (disposed) return;
+    disposed = true;
 
-      response.textContent = QUESTIONS[id].responses[event.target.value];
-      response.hidden = false;
-      store.dispatch({ type: EVENTS[id], option: event.target.value });
-    };
+    while (disposers.length) {
+      try {
+        disposers.pop()();
+      } catch {
+        // Continue removing all handlers during teardown.
+      }
+    }
+  };
 
-    fieldset.addEventListener('change', onChange);
-    disposers.push(() => fieldset.removeEventListener('change', onChange));
-  });
+  try {
+    root.querySelectorAll('[data-question]').forEach((fieldset) => {
+      const id = fieldset.dataset.question;
+      const response = root.querySelector(`[data-response="${id}"]`);
+      const onChange = (event) => {
+        if (!event.target.matches('input[type="radio"]')) return;
 
-  return () => disposers.forEach((dispose) => dispose());
+        response.textContent = QUESTIONS[id].responses[event.target.value];
+        response.hidden = false;
+        store.dispatch({ type: EVENTS[id], option: event.target.value });
+      };
+
+      disposers.push(() => fieldset.removeEventListener('change', onChange));
+      fieldset.addEventListener('change', onChange);
+    });
+  } catch (error) {
+    dispose();
+    throw error;
+  }
+
+  return dispose;
 }
