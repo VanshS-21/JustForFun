@@ -15,4 +15,11 @@ describe('case state', () => {
   it('clamps untrusted progress', () => {
     expect(normalizeState({ jailAttempt: 99, innocenceDodges: -4 })).toMatchObject({ jailAttempt: 3, innocenceDodges: 0 });
   });
+
+  it('preserves earlier answers when later answers change', () => {
+    const ice = caseReducer(INITIAL_STATE, { type: 'ANSWER_ICE_CREAM', option: 'obviously' });
+    const reels = caseReducer(ice, { type: 'ANSWER_REEL', option: 'public-service' });
+
+    expect(reels).toMatchObject({ iceCreamAnswer: 'obviously', reelAnswer: 'public-service' });
+  });
 });
