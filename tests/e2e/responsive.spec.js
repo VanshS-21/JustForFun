@@ -141,6 +141,7 @@ async function completeCase(page) {
 async function measureLayout(page) {
   return page.evaluate((keyContainers) => {
     const tolerance = 1;
+    const targetTolerance = 0.01;
     const documentElement = document.documentElement;
     const viewportWidth = documentElement.clientWidth;
     const isVisible = (element) => {
@@ -220,7 +221,7 @@ async function measureLayout(page) {
       .filter(isVisible)
       .map(rectData);
     const targetFailures = targets.filter((target) => (
-      target.width < 44 - tolerance || target.height < 44 - tolerance
+      target.width < 44 - targetTolerance || target.height < 44 - targetTolerance
     ));
     const bureauMarkElement = document.querySelector('.bureau-mark');
     const bureauMarkStyle = getComputedStyle(bureauMarkElement);
