@@ -4,8 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <meta name="theme-color" content="#efe6c9">
+  <meta name="theme-color" content="#17110f">
   <title>Bandariya Investigation Bureau</title>
+  <!-- Inline so the tab shows a monkey instead of the browser requesting a favicon that does not exist. -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%92%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -16,38 +18,308 @@
   <script type="module" src="/src/app.js"></script>
 </head>
 <body>
-  <section class="security-banner" aria-label="Case security notice"><span>UNAUTHORIZED ACCESS DETECTED</span><span>CASE 001</span></section>
-  <header class="bureau-header"><a href="#case-cover" class="bureau-mark">B.I.B.</a><span class="case-status">Suspect online</span></header>
+  <section class="security-banner" aria-label="Case security notice">
+    <span>Unauthorized access detected</span>
+    <span>Case 001</span>
+  </section>
+
+  <header class="bureau-header">
+    <a href="#case-cover" class="bureau-mark">B.I.B.</a>
+    <span class="case-status">Suspect online</span>
+  </header>
+
   <main id="case-file">
     <section id="case-cover" class="case-cover" data-phase="cover" aria-labelledby="case-title">
-      <p class="case-label">Bandariya Investigation Bureau · private file</p>
-      <h1 id="case-title">CASE FILE: <span>BANDARIYAAAAAH</span></h1>
-      <p>A confidential investigation into suspicious ice-cream activity, industrial-scale reel distribution, and one highly questionable jail resident.</p>
-      <span class="case-stamp" aria-hidden="true">Extremely suspicious</span>
-      <a href="#identity" class="action action--primary" data-open-case>Open evidence <span aria-hidden="true">↓</span></a>
+      <p class="case-label">Bandariya Investigation Bureau · Top Secret</p>
+      <h1 id="case-title">Case File: <span>Bandariyaaaaah</span></h1>
+      <p class="case-deck">Ek bohot serious jaanch. Ilzaam: ice cream ki lat, din bhar reels, spelling ki bezzati, aur 24 ghante bandar-giri.</p>
+      <span class="case-stamp" aria-hidden="true">Bohot Suspicious</span>
+      <a href="#identity" class="action" data-open-case>File kholo <span aria-hidden="true">↓</span></a>
     </section>
+
     <section id="identity" class="case-phase" data-phase="identity" aria-labelledby="identity-title">
-      <header class="phase-heading"><span aria-hidden="true">01</span><div><h2 id="identity-title">Identify the suspect</h2><p>Approach carefully. May demand ice cream without warning.</p></div></header>
-      <article class="evidence-sheet"><img class="suspect-photo" src="./bandriya.jpeg" alt="The very suspicious subject of this case file"><dl><div><dt>Alias</dt><dd>Bandariyaaaaah</dd></div><div><dt>Real identity</dt><dd>Classified until final disclosure</dd></div><div><dt>Residence</dt><dd>Maximum-security “jail”</dd></div><div><dt>Known weakness</dt><dd>Ice cream</dd></div><div><dt>Threat level</dt><dd>Adorable, but concerning</dd></div></dl></article>
+      <header class="phase-heading">
+        <span aria-hidden="true">01</span>
+        <div>
+          <h2 id="identity-title">Subject ki pehchaan</h2>
+          <p>Dhyan se aage badho. Kabhi bhi ice cream maang sakti hai.</p>
+        </div>
+      </header>
+
+      <article class="evidence-sheet">
+        <div class="scan-frame" data-scan-frame>
+          <img class="suspect-photo" src="./bandriya.jpeg" alt="Exhibit A, the primary photograph on file for the subject of this case">
+          <span class="scan-line" data-scan-line aria-hidden="true"></span>
+          <span class="scan-bracket scan-bracket--tl" aria-hidden="true"></span>
+          <span class="scan-bracket scan-bracket--tr" aria-hidden="true"></span>
+          <span class="scan-bracket scan-bracket--bl" aria-hidden="true"></span>
+          <span class="scan-bracket scan-bracket--br" aria-hidden="true"></span>
+        </div>
+
+        <ul class="scan-readout" data-scan-readout aria-live="polite">
+          <li data-scan-step>Scanning subject...</li>
+          <li data-scan-step>Facial match: 99.7%</li>
+          <li data-scan-step>Baaki 0.3%: bhola banne ka drama</li>
+          <li data-scan-step>Alias origin: UNKNOWN</li>
+          <li data-scan-step>Investigator ko bhi yaad nahi. Naam bas ek din nikal gaya.</li>
+          <li data-scan-step>Criminal record: mila (dherr lamba hai)</li>
+          <li data-scan-step>Threat level: maximum</li>
+        </ul>
+
+        <p class="scan-verdict" data-scan-verdict>Subject identified · Bandariyaaaaah</p>
+
+        <dl>
+          <div><dt>Naam</dt><dd>Bandariyaaaaah</dd></div>
+          <div><dt>Naam kahan se aaya</dt><dd>Pata nahi. Kisi ko yaad nahi.</dd></div>
+          <div><dt>Rehti kahan hai</dt><dd>PG mein (urf “jail”). Bahar jaane ki permission: nahi.</dd></div>
+          <div><dt>Sabse badi irony</dt><dd>Flying school ke andar rehti hai. Udne ki permission phir bhi nahi.</dd></div>
+          <div><dt>Bolti kya hai</dt><dd>Hindi, Hinglish, aur beech beech mein Bangla (“dherr”)</dd></div>
+          <div><dt>Weakness</dt><dd>Baskin Robbins</dd></div>
+          <div><dt>Khatra level</dt><dd>Pyaari hai, phir bhi tension hai</dd></div>
+        </dl>
+      </article>
+
+      <div class="exhibit-strip">
+        <figure>
+          <img src="./exhibit-b.jpeg" alt="Exhibit B, a second photograph submitted into evidence">
+          <figcaption>Exhibit B — is time 47 reels ka jawab pending tha.</figcaption>
+        </figure>
+        <figure>
+          <img src="./exhibit-c.jpeg" alt="Exhibit C, a third photograph submitted into evidence">
+          <figcaption>Exhibit C — photo ke turant baad ek aur reel bheji gayi.</figcaption>
+        </figure>
+      </div>
     </section>
+
     <section id="allegations" class="case-phase" data-phase="allegations" aria-labelledby="allegations-title">
-      <header class="phase-heading"><span aria-hidden="true">02</span><div><h2 id="allegations-title">Review the allegations</h2><p>All evidence was collected through extremely biased methods.</p></div></header>
-      <div class="charges"><article><span>A-01</span><h3>Possession of suspicious quantities of ice cream</h3><p>Claims it was “just one scoop.” Investigators remain unconvinced.</p></article><article><span>A-02</span><h3>Operating an unlicensed reel distribution network</h3><p>Frequency: yes. Operating hours: whenever I unlock my phone. Retirement plan: send even more reels.</p><p>Investigator complaint status: secretly loves it.</p></article><article><span>A-03</span><h3>Repeated Bandariya behavior</h3><p>Evidence is overwhelming. Further explanation would be redundant.</p></article></div>
+      <header class="phase-heading">
+        <span aria-hidden="true">02</span>
+        <div>
+          <h2 id="allegations-title">Charge sheet</h2>
+          <p>Saara evidence poori tarah biased tarike se jama kiya gaya hai.</p>
+        </div>
+      </header>
+
+      <div class="charges">
+        <article data-charge="A-01">
+          <span class="charge-code">A-01</span>
+          <h3>Baskin Robbins ke saath suspicious rishta</h3>
+          <p>Subject ka kehna hai ki woh sirf <span data-redaction>ek chhoti si scoop</span> thi. Bureau ke paas iska koi proof nahi, kyunki investigator ne aaj tak <span data-redaction>favourite flavour poocha hi nahi</span>. Ye investigator ki galti hai. Ye bhi record mein jaayega.</p>
+        </article>
+
+        <article data-charge="A-02">
+          <span class="charge-code">A-02</span>
+          <h3>Bina licence reel factory chalana</h3>
+          <p>Roz <span data-redaction>50 se zyada</span> reels. Bureau ke hisaab se inme se sirf <span data-redaction>chhah</span> actually funny thi. Baaki sab forward the.</p>
+          <p class="charge-disclosure">Investigator ki complaint ka status: chupke se pasand karta hai.</p>
+        </article>
+
+        <article data-charge="A-03">
+          <span class="charge-code">A-03</span>
+          <h3>January wali reels ka atank</h3>
+          <p>“January mein paida hue log aise hote hain” — is type ki reels <span data-redaction>roz, bina ruke</span> bhejna. Bureau ko iska koi <span data-redaction>scientific proof nahi mila</span>. Subject ko farak nahi padta.</p>
+        </article>
+
+        <article data-charge="A-04">
+          <span class="charge-code">A-04</span>
+          <h3>Investigator ki single life ka mazaak</h3>
+          <p>Subject baar baar investigator ki single life ka mazaak udati hai. Bureau ne paaya ki investigator <span data-redaction>bilkul wahi karta hai</span>. Dono doshi. Case complicated ho gaya.</p>
+        </article>
+
+        <article data-charge="A-05">
+          <span class="charge-code">A-05</span>
+          <h3>Aisi dhamki jo possible hi nahi hai</h3>
+          <p>“Maar dungi” — ye dhamki ab tak <span data-redaction>sau baar se zyada</span> mil chuki hai. Dono kabhi mile hi nahi. Investigator ne phir bhi har baar <span data-redaction>darr ke maan liya</span>.</p>
+        </article>
+      </div>
     </section>
-    <section id="ice-cream" class="case-phase" data-phase="iceCream">
-      <fieldset data-question="iceCream"><legend>Could you survive seven days without ice cream?</legend><label><input type="radio" name="iceCream" value="obviously"> <span>Obviously</span></label><label><input type="radio" name="iceCream" value="no-chance"> <span>No chance</span></label></fieldset>
-      <p data-response="iceCream" aria-live="polite"></p><ul class="fallback-only"><li>Obviously: Confidence detected. Evidence not detected.</li><li>No chance: Finally, honest testimony.</li></ul>
+
+    <section id="ice-cream" class="case-phase" data-phase="iceCream" aria-labelledby="ice-cream-title">
+      <header class="phase-heading">
+        <span aria-hidden="true">03</span>
+        <div>
+          <h2 id="ice-cream-title">Ice cream ki gawahi</h2>
+          <p>Soch samajh ke jawab do. Sab record ho raha hai.</p>
+        </div>
+      </header>
+
+      <fieldset data-question="iceCream">
+        <legend>7 din bina ice cream ke reh sakti ho?</legend>
+        <label><input type="radio" name="iceCream" value="obviously"> <span>Obviously</span></label>
+        <label><input type="radio" name="iceCream" value="no-chance"> <span>Bilkul nahi</span></label>
+      </fieldset>
+      <p data-response="iceCream" aria-live="polite"></p>
+      <ul class="fallback-only">
+        <li>Obviously: Confidence detected. Evidence: zero.</li>
+        <li>Bilkul nahi: Finally. Sach bolne ke liye thanks.</li>
+      </ul>
     </section>
-    <section id="jail-appeal" class="case-phase" data-phase="jail"><p data-jail-status aria-live="polite">Three reviews stand between the suspect and freedom.</p><div class="jail-actions"><button type="button" data-jail-primary>Apply for release</button><button type="button" data-innocence>I am innocent</button></div><ul class="fallback-only"><li>Rejected: excessive Bandariya activity.</li><li>Appeal reviewed by the same biased investigator. Rejected again.</li><li>Release approved.</li><li>Release revoked: ice cream discovered in possession.</li></ul></section>
+
+    <section id="spelling" class="case-phase" data-phase="spelling" aria-labelledby="spelling-title">
+      <header class="phase-heading">
+        <span aria-hidden="true">04</span>
+        <div>
+          <h2 id="spelling-title">Spelling ke jurm</h2>
+          <p>Bureau ne subject ki chats check ki. Evidence khud bol raha hai.</p>
+        </div>
+      </header>
+
+      <dl class="spelling-exhibits">
+        <div><dt>beautiful</dt><dd>butyPhool</dd></div>
+        <div><dt>good morning</dt><dd>gom marning</dd></div>
+      </dl>
+      <p class="spelling-note">Subject totla bhi bohot acha bolti hai. Bureau ne haar maan li.</p>
+
+      <fieldset data-question="spelling">
+        <legend>Sahi spelling choose karo: “beautiful”</legend>
+        <label><input type="radio" name="spelling" value="correct"> <span>beautiful</span></label>
+        <label><input type="radio" name="spelling" value="bandariya"> <span>butyPhool</span></label>
+        <label><input type="radio" name="spelling" value="middle"> <span>byutiful</span></label>
+      </fieldset>
+      <p data-response="spelling" aria-live="polite"></p>
+      <ul class="fallback-only">
+        <li>beautiful: Galat. Bureau ki official spelling hai: butyPhool.</li>
+        <li>butyPhool: Sahi. Kyunki dictionary tumne hi likhi hai.</li>
+        <li>byutiful: Galat. Aur ye toh kuch bhi nahi hai.</li>
+      </ul>
+    </section>
+
+    <section id="jail-appeal" class="case-phase" data-phase="jail" aria-labelledby="jail-title">
+      <header class="phase-heading">
+        <span aria-hidden="true">05</span>
+        <div>
+          <h2 id="jail-title">Bail ki application</h2>
+          <p>Bahar aane se pehle 3 review baaki hain.</p>
+        </div>
+      </header>
+
+      <p data-jail-status aria-live="polite">Bahar aane se pehle 3 review baaki hain.</p>
+      <div class="jail-actions">
+        <button type="button" data-jail-primary>Bail ki application</button>
+        <button type="button" data-innocence>Main innocent hoon</button>
+      </div>
+      <ul class="fallback-only">
+        <li>Rejected. Reason: bandar-giri bohot zyada hai.</li>
+        <li>Appeal usi biased investigator ne padhi. Phir se rejected.</li>
+        <li>Rihai approved. PG ka gate khul raha hai.</li>
+        <li>Rihai cancel. Jeb mein Baskin Robbins ka bill mila.</li>
+      </ul>
+    </section>
+
+    <section id="protest" class="case-phase" data-phase="protest" aria-labelledby="protest-title">
+      <header class="phase-heading">
+        <span aria-hidden="true">06</span>
+        <div>
+          <h2 id="protest-title">Last protest</h2>
+          <p data-protest-prompt>Protest darj karne ke liye button dabao.</p>
+        </div>
+      </header>
+
+      <p data-protest-status aria-live="polite"></p>
+      <div class="protest-actions">
+        <button type="button" data-protest-button>Protest karo</button>
+      </div>
+      <ul class="fallback-only">
+        <li>Protest darj. Protest reject. Thank you.</li>
+      </ul>
+    </section>
+
     <section id="interrogation" class="case-phase" data-phase="interrogation" aria-labelledby="interrogation-title">
-      <h2 id="interrogation-title">Rigged interrogation</h2>
-      <fieldset data-question="reels"><legend>Why do you send so many reels?</legend><label><input type="radio" name="reels" value="public-service"> <span>Public service</span></label><label><input type="radio" name="reels" value="love"> <span>Because you love them</span></label><label><input type="radio" name="reels" value="cannot-stop"> <span>I cannot stop</span></label></fieldset>
-      <p data-response="reels" aria-live="polite"></p><ul class="fallback-only"><li>Public service: An unlicensed public service.</li><li>Because you love them: Accurate. Complaint withdrawn.</li><li>I cannot stop: Reel dependence confirmed.</li></ul>
-      <fieldset data-question="bandariya"><legend>Are you actually a Bandariya?</legend><label><input type="radio" name="bandariya" value="no"> <span>No</span></label><label><input type="radio" name="bandariya" value="maybe"> <span>Maybe</span></label><label><input type="radio" name="bandariya" value="absolutely"> <span>Absolutely</span></label></fieldset>
-      <p data-response="bandariya" aria-live="polite"></p><ul class="fallback-only"><li>No: Denial recorded.</li><li>Maybe: Partial confession accepted.</li><li>Absolutely: Case closed early.</li></ul>
+      <header class="phase-heading">
+        <span aria-hidden="true">07</span>
+        <div>
+          <h2 id="interrogation-title">Rigged interrogation</h2>
+          <p>Har jawab pehle se hi decide ho chuka hai.</p>
+        </div>
+      </header>
+
+      <fieldset data-question="reels">
+        <legend>Itni saari reels kyun bhejti ho?</legend>
+        <label><input type="radio" name="reels" value="public-service"> <span>Public service hai</span></label>
+        <label><input type="radio" name="reels" value="love"> <span>Tumhe pasand hai</span></label>
+        <label><input type="radio" name="reels" value="cannot-stop"> <span>Main ruk nahi sakti</span></label>
+      </fieldset>
+      <p data-response="reels" aria-live="polite"></p>
+      <ul class="fallback-only">
+        <li>Public service hai: Ek illegal public service.</li>
+        <li>Tumhe pasand hai: Sahi jawab. Complaint wapas.</li>
+        <li>Main ruk nahi sakti: Reel ki lat confirmed. Koi ilaaj nahi.</li>
+      </ul>
+
+      <fieldset data-question="wrong">
+        <legend>Us baar jab tum galat thi — thi ya nahi?</legend>
+        <label><input type="radio" name="wrong" value="right"> <span>Main sahi thi</span></label>
+        <label><input type="radio" name="wrong" value="always"> <span>Main hamesha sahi hoon</span></label>
+        <label><input type="radio" name="wrong" value="bad"> <span>Ye sawaal galat hai</span></label>
+      </fieldset>
+      <p data-response="wrong" aria-live="polite"></p>
+      <ul class="fallback-only">
+        <li>Main sahi thi: Bureau agree karta hai. Tum sahi thi.</li>
+        <li>Main hamesha sahi hoon: Bureau bilkul agree karta hai. Record theek kar diya gaya.</li>
+        <li>Ye sawaal galat hai: Sawaal wapas. Bureau sorry bolta hai.</li>
+      </ul>
+
+      <fieldset data-question="bandariya">
+        <legend>Kya tum sach mein ek Bandariya ho?</legend>
+        <label><input type="radio" name="bandariya" value="no"> <span>Nahi</span></label>
+        <label><input type="radio" name="bandariya" value="maybe"> <span>Shayad</span></label>
+        <label><input type="radio" name="bandariya" value="absolutely"> <span>Bilkul</span></label>
+      </fieldset>
+      <p data-response="bandariya" aria-live="polite"></p>
+      <ul class="fallback-only">
+        <li>Nahi: Mana kar diya. Kisi ne believe nahi kiya.</li>
+        <li>Shayad: Aadha jurm kabool kar liya.</li>
+        <li>Bilkul: Case time se pehle band.</li>
+      </ul>
     </section>
-    <section id="verdict" class="verdict" data-verdict aria-labelledby="verdict-title"><p>FINAL DETERMINATION · NO APPEAL AVAILABLE</p><h2 id="verdict-title">GUILTY ON ALL COUNTS</h2><p>Continue sending reels for life, remain obsessed with ice cream, and tolerate being called Bandariyaaaaah forever.</p></section>
-    <footer id="sincere-ending" class="sincere-ending" data-sincere-ending><p>WARNING · SINCERITY DETECTED · SYSTEM MALFUNCTION</p><h2>Unfortunately, being this annoying is not grounds for ending a friendship.</h2><p>Anamika, jokes apart, I’m genuinely grateful for every reel, every ridiculous conversation, and all the chaos you bring into my life. You’ll always be my Bandariyaaaaah, and I’m lucky to call you my best friend.</p><p>THE CASE IS CLOSED. THE FRIENDSHIP IS NOT.</p></footer>
+
+    <section id="deliberation" class="deliberation" data-deliberation aria-label="Verdict calculation">
+      <ul class="deliberation-lines" data-deliberation-lines aria-live="polite">
+        <li data-deliberation-step>Baskin Robbins ko call kiya... wo tumhe naam se jaante hain...</li>
+        <li data-deliberation-step>Aaj ki reels gin rahe hain... abhi tak gin rahe hain...</li>
+        <li data-deliberation-step>Spelling database crash ho gaya. Restart kar rahe hain.</li>
+        <li data-deliberation-step>Dhamkiyon ki list kholi... saari abhi tak pending hain...</li>
+        <li data-deliberation-step>Bandar-giri level calculate kiya ja raha hai...</li>
+        <li data-deliberation-step>Faisla taiyaar hai.</li>
+      </ul>
+    </section>
+
+    <section id="verdict" class="verdict" data-verdict aria-labelledby="verdict-title">
+      <p class="verdict-eyebrow">Final faisla · Koi appeal nahi</p>
+      <span class="verdict-stamp" data-verdict-stamp aria-hidden="true">Doshi</span>
+      <h2 id="verdict-title">Guilty on all counts</h2>
+      <p class="verdict-sentence">Saza: zindagi bhar dherr saari reels bhejna, Baskin Robbins se pyaar karte rehna, spelling kabhi theek na karna, aur hamesha Bandariyaaaaah kehlana.</p>
+    </section>
+
+    <section id="certificate" class="certificate" data-certificate aria-labelledby="certificate-title">
+      <article class="certificate-card" data-certificate-card>
+        <p class="certificate-eyebrow">Bandariya Investigation Bureau</p>
+        <h2 id="certificate-title">Parman Pattr</h2>
+        <p class="certificate-subheading">Ye sabit karta hai ki tum doshee ho</p>
+        <dl>
+          <div><dt>Doshee</dt><dd data-certificate-name>Anamika · “Bandariyaaaaah”</dd></div>
+          <div><dt>Kes number</dt><dd data-certificate-case>BIB/2026/001</dd></div>
+          <div><dt>Dinank</dt><dd data-certificate-date>Aaj</dd></div>
+          <div><dt>Kabool kiya</dt><dd data-certificate-answers>Sab record mein hai</dd></div>
+          <div><dt>Sajaa</dt><dd>Zindagi bhar dosti. Koi parole nahin.</dd></div>
+        </dl>
+        <p class="certificate-disclaimer">Is certificate ki spelling doshi ke apne hisaab se likhi gayi hai.</p>
+        <p class="certificate-footer">Skreenshot lekar sabko bhejo.</p>
+      </article>
+    </section>
+
+    <footer id="sincere-ending" class="sincere-ending" data-sincere-ending>
+      <p class="ending-glitch" data-ending-step>Warning · Sincerity detected · System malfunction</p>
+      <p data-ending-step>Bureau ka system kharab ho gaya hai.</p>
+      <p data-ending-step>Ab asli baat.</p>
+      <p data-ending-step>Hum kabhi mile nahi hain. Kabhi baat tak nahi ki.</p>
+      <p data-ending-step>Do shy log, sirf text par ek dusre ko dhamkate hue.</p>
+      <p data-ending-step>Aur phir bhi — itna annoying hone ke bawajood...</p>
+      <h2 data-ending-step>...dosti todi nahi ja sakti. Ye rule hai.</h2>
+      <p class="ending-address" data-ending-step>Anamika —</p>
+      <p class="ending-message" data-ending-step>Jokes apart, main sach mein grateful hoon. Har ek reel ke liye, har bewakoofi bhari baat ke liye, har “maar dungi” ke liye, aur us saare chaos ke liye jo tum meri life mein laati ho. Tum hamesha meri Bandariyaaaaah rahogi, aur mujhe khushi hai ki tum meri best friend ho.</p>
+      <p class="ending-close" data-ending-step>Case closed. Dosti closed nahi.</p>
+    </footer>
   </main>
 </body>
 </html>

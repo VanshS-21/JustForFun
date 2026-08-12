@@ -1,17 +1,39 @@
 import { expect, test } from '@playwright/test';
+import { COVER, ENDING, JAIL, PROTEST, QUESTIONS, VERDICT } from '../../src/content/case-copy.js';
 
 const FONT_HOST = /fonts\.(?:googleapis|gstatic)\.com/;
 const diagnosticsByPage = new WeakMap();
 const expectedConsoleErrorByPage = new WeakMap();
+
 const NARRATIVE_REGIONS = [
   '#case-cover',
   '#identity',
   '#allegations',
   '#ice-cream',
+  '#spelling',
   '#jail-appeal',
+  '#protest',
   '#interrogation',
+  '#deliberation',
   '#verdict',
+  '#certificate',
   '#sincere-ending',
+];
+
+const optionLines = (id) => Object.entries(QUESTIONS[id].options)
+  .map(([value, label]) => `${label}: ${QUESTIONS[id].responses[value]}`);
+
+/* Built from the copy module so the no-JS fallback can never drift out of
+ * sync with the interactive responses it stands in for. */
+const ORDERED_FALLBACK_COPY = [
+  ...optionLines('iceCream'),
+  ...optionLines('spelling'),
+  ...JAIL.messages,
+  JAIL.revocation,
+  PROTEST.registered,
+  ...optionLines('reels'),
+  ...optionLines('wrong'),
+  ...optionLines('bandariya'),
 ];
 
 test.beforeEach(async ({ page }) => {
@@ -22,10 +44,12 @@ test.beforeEach(async ({ page }) => {
     diagnostics.push(`pageerror: ${error.message}`);
   });
   page.on('console', (message) => {
-    const isExpected = expectedConsoleErrorByPage.get(page)?.(message) === true;
-    if (message.type() === 'error' && !isExpected) {
-      diagnostics.push(`console.error: ${message.text()}`);
-    }
+    if (message.type() !== 'error') return;
+    /* Google's CDN intermittently 404s a woff2; that is not this suite's
+     * business, and the blocked-fonts spec aborts them on purpose. */
+    if (FONT_HOST.test(message.location().url)) return;
+    if (expectedConsoleErrorByPage.get(page)?.(message) === true) return;
+    diagnostics.push(`console.error: ${message.text()}`);
   });
 });
 
@@ -44,25 +68,11 @@ test.describe('without JavaScript', () => {
       await expect(page.locator(selector)).toBeVisible();
     }
 
-    const orderedFallbackCopy = [
-      'Obviously: Confidence detected. Evidence not detected.',
-      'No chance: Finally, honest testimony.',
-      'Rejected: excessive Bandariya activity.',
-      'Appeal reviewed by the same biased investigator. Rejected again.',
-      'Release approved.',
-      'Release revoked: ice cream discovered in possession.',
-      'Public service: An unlicensed public service.',
-      'Because you love them: Accurate. Complaint withdrawn.',
-      'I cannot stop: Reel dependence confirmed.',
-      'No: Denial recorded.',
-      'Maybe: Partial confession accepted.',
-      'Absolutely: Case closed early.',
-    ];
-
     const fallbackItems = page.locator('.fallback-only li');
-    await expect(fallbackItems).toHaveText(orderedFallbackCopy);
+    await expect(fallbackItems).toHaveText(ORDERED_FALLBACK_COPY);
+
     let previousTop = -1;
-    for (let index = 0; index < orderedFallbackCopy.length; index += 1) {
+    for (let index = 0; index < ORDERED_FALLBACK_COPY.length; index += 1) {
       const item = fallbackItems.nth(index);
       await expect(item).toBeVisible();
       const top = await item.evaluate((element) => element.getBoundingClientRect().top + scrollY);
@@ -70,9 +80,22 @@ test.describe('without JavaScript', () => {
       previousTop = top;
     }
 
-    await expect(page.getByRole('heading', { name: 'GUILTY ON ALL COUNTS' })).toBeVisible();
-    await expect(page.getByText("Anamika, jokes apart, I’m genuinely grateful for every reel, every ridiculous conversation, and all the chaos you bring into my life. You’ll always be my Bandariyaaaaah, and I’m lucky to call you my best friend.", { exact: true })).toBeVisible();
-    await expect(page.getByText('THE CASE IS CLOSED. THE FRIENDSHIP IS NOT.', { exact: true })).toBeVisible();
+    /* Censor bars are a JavaScript enhancement, so the charges read in full. */
+    await expect(page.locator('.redaction-bar')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Declassify' })).toHaveCount(0);
+    await expect(page.getByText('ek chhoti si scoop')).toBeVisible();
+
+    /* Every progressive beat is present as plain markup. */
+    for (const step of ['[data-scan-step]', '[data-deliberation-step]', '[data-ending-step]']) {
+      const nodes = page.locator(step);
+      expect(await nodes.count()).toBeGreaterThan(0);
+      await expect(nodes.first()).toBeVisible();
+      await expect(nodes.last()).toBeVisible();
+    }
+
+    await expect(page.getByRole('heading', { name: VERDICT.heading })).toBeVisible();
+    await expect(page.getByText(ENDING.message, { exact: true })).toBeVisible();
+    await expect(page.getByText(ENDING.close, { exact: true })).toBeVisible();
   });
 });
 
@@ -99,7 +122,7 @@ test.describe('font fallback without JavaScript', () => {
     }
     expect(blockedFontUrls.some((url) => url.includes('fonts.googleapis.com'))).toBe(true);
 
-    const readable = page.locator('h1, h2, h3, legend, dt, dd, label, button, a, p, li');
+    const readable = page.locator('h1, h2, h3, legend, dt, dd, label, button, a, p, li, figcaption');
     const readableCount = await readable.count();
     expect(readableCount).toBeGreaterThan(40);
     for (let index = 0; index < readableCount; index += 1) {
@@ -112,7 +135,7 @@ test.describe('font fallback without JavaScript', () => {
       expect((box?.x ?? 322) + (box?.width ?? 0), `readable item ${index} right edge`).toBeLessThanOrEqual(321);
     }
 
-    const containers = page.locator('.bureau-header, #case-file, .case-cover, .case-phase, .evidence-sheet, fieldset, .jail-actions, .verdict, .sincere-ending');
+    const containers = page.locator('.bureau-header, #case-file, .case-cover, .case-phase, .evidence-sheet, fieldset, .jail-actions, .protest-actions, .deliberation, .verdict, .certificate-card, .sincere-ending');
     const containerCount = await containers.count();
     for (let index = 0; index < containerCount; index += 1) {
       const box = await containers.nth(index).boundingBox();
@@ -163,12 +186,14 @@ test.describe('font fallback without JavaScript', () => {
 
     const header = page.locator('.bureau-header');
     const keyControls = [
-      page.getByRole('link', { name: /open evidence/i }),
-      page.getByRole('radio', { name: 'Obviously' }),
-      page.getByRole('button', { name: 'Apply for release' }),
-      page.getByRole('button', { name: 'I am innocent' }),
-      page.getByRole('radio', { name: 'Public service' }),
-      page.getByRole('radio', { name: 'No', exact: true }),
+      page.getByRole('link', { name: COVER.action, exact: true }),
+      page.getByRole('radio', { name: QUESTIONS.iceCream.options.obviously, exact: true }),
+      page.getByRole('radio', { name: QUESTIONS.spelling.options.bandariya, exact: true }),
+      page.getByRole('button', { name: JAIL.labels[0] }),
+      page.getByRole('button', { name: JAIL.innocenceLabel }),
+      page.getByRole('button', { name: PROTEST.buttonLabel }),
+      page.getByRole('radio', { name: QUESTIONS.reels.options['public-service'], exact: true }),
+      page.getByRole('radio', { name: QUESTIONS.bandariya.options.no, exact: true }),
     ];
     for (const control of keyControls) {
       await control.scrollIntoViewIfNeeded();
@@ -182,6 +207,7 @@ test.describe('font fallback without JavaScript', () => {
 });
 
 test('sessionStorage property failure falls back to in-memory progression', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript(() => {
     Object.defineProperty(window, 'sessionStorage', {
       configurable: true,
@@ -193,18 +219,25 @@ test('sessionStorage property failure falls back to in-memory progression', asyn
 
   await page.goto('/');
   await expect(page.locator('#case-file')).toHaveAttribute('data-enhanced', 'true');
-  await page.getByRole('link', { name: /open evidence/i }).click();
-  await page.getByRole('radio', { name: 'No chance' }).check();
-  await expect(page.locator('#ice-cream [data-response="iceCream"]')).toHaveText('Finally, honest testimony.');
-  await page.getByRole('button', { name: 'Apply for release' }).click();
-  await page.getByRole('button', { name: 'File appeal' }).click();
-  await page.getByRole('button', { name: 'Request final review' }).click();
-  await expect(page.locator('[data-jail-status]')).toHaveText('Release revoked: ice cream discovered in possession.');
+
+  await page.getByRole('link', { name: COVER.action, exact: true }).click();
+  await expect(page.locator('[data-scan-frame]')).toHaveAttribute('data-scan', 'done');
+
+  await page.getByRole('radio', { name: QUESTIONS.iceCream.options['no-chance'], exact: true }).check();
+  await expect(page.locator('#ice-cream [data-response="iceCream"]')).toHaveText(QUESTIONS.iceCream.responses['no-chance']);
+
+  await page.getByRole('radio', { name: QUESTIONS.spelling.options.bandariya, exact: true }).check();
+  for (let attempt = 0; attempt < JAIL.labels.length; attempt += 1) {
+    await page.locator('[data-jail-primary]').click();
+  }
+  await expect(page.locator('[data-jail-status]')).toHaveText(JAIL.revocation);
+
+  await page.locator('[data-protest-button]').click();
 
   const interrogation = page.locator('#interrogation');
   await expect(interrogation).toBeVisible();
-  const reelAnswer = page.getByRole('radio', { name: 'Because you love them' });
+  const reelAnswer = page.getByRole('radio', { name: QUESTIONS.reels.options.love, exact: true });
   await expect(reelAnswer).toBeEnabled();
   await reelAnswer.check();
-  await expect(interrogation.locator('[data-response="reels"]')).toHaveText('Accurate. Complaint withdrawn.');
+  await expect(interrogation.locator('[data-response="reels"]')).toHaveText(QUESTIONS.reels.responses.love);
 });

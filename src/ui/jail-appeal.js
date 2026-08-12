@@ -1,15 +1,13 @@
-import { JAIL_MESSAGES } from '../content/case-copy.js';
+import { JAIL } from '../content/case-copy.js';
+import { MAX_JAIL_ATTEMPTS } from '../state/case-state.js';
 
 const OFFSETS = Object.freeze([{ x: 16, y: -8 }, { x: -12, y: 10 }]);
-const LABELS = Object.freeze(['Apply for release', 'File appeal', 'Request final review']);
-const FINAL_LABEL = 'Final review complete';
-const REVOCATION = 'Release revoked: ice cream discovered in possession.';
 
 function isReducedMotion(reducedMotion) {
   return reducedMotion?.matches === true;
 }
 
-export function bindJailAppeal({ root, store, reducedMotion }) {
+export function bindJailAppeal({ root, store, reducedMotion, haptics }) {
   const primary = root.querySelector('[data-jail-primary]');
   const innocence = root.querySelector('[data-innocence]');
   const status = root.querySelector('[data-jail-status]');
@@ -20,25 +18,29 @@ export function bindJailAppeal({ root, store, reducedMotion }) {
 
   const renderRestoredState = () => {
     const { jailAttempt } = store.getState();
-    primary.textContent = LABELS[jailAttempt] ?? FINAL_LABEL;
-    primary.disabled = jailAttempt >= 3;
+    primary.textContent = JAIL.labels[jailAttempt] ?? JAIL.finalLabel;
+    primary.disabled = jailAttempt >= MAX_JAIL_ATTEMPTS;
 
-    if (jailAttempt > 0 && jailAttempt < 3) status.textContent = JAIL_MESSAGES[jailAttempt - 1];
-    if (jailAttempt >= 3) status.textContent = REVOCATION;
+    if (jailAttempt > 0 && jailAttempt < MAX_JAIL_ATTEMPTS) status.textContent = JAIL.messages[jailAttempt - 1];
+    if (jailAttempt >= MAX_JAIL_ATTEMPTS) status.textContent = JAIL.revocation;
   };
 
   const onPrimary = () => {
-    if (disposed || store.getState().jailAttempt >= 3) return;
+    if (disposed || store.getState().jailAttempt >= MAX_JAIL_ATTEMPTS) return;
 
     store.dispatch({ type: 'ADVANCE_JAIL' });
     const { jailAttempt } = store.getState();
-    status.textContent = JAIL_MESSAGES[jailAttempt - 1];
-    primary.textContent = LABELS[jailAttempt] ?? FINAL_LABEL;
+    status.textContent = JAIL.messages[jailAttempt - 1];
+    primary.textContent = JAIL.labels[jailAttempt] ?? JAIL.finalLabel;
+    haptics?.reject();
 
-    if (jailAttempt === 3) {
+    if (jailAttempt === MAX_JAIL_ATTEMPTS) {
       primary.disabled = true;
       revocationTimer = globalThis.setTimeout(() => {
-        if (!disposed) status.textContent = REVOCATION;
+        if (!disposed) {
+          status.textContent = JAIL.revocation;
+          haptics?.thud();
+        }
         revocationTimer = undefined;
       }, isReducedMotion(reducedMotion) ? 0 : 600);
     }
@@ -72,7 +74,7 @@ export function bindJailAppeal({ root, store, reducedMotion }) {
     }
 
     suppressPointerClick = false;
-    status.textContent = 'Nice try. Denial has been added to the evidence.';
+    status.textContent = JAIL.innocenceCaught;
   };
 
   const dispose = () => {

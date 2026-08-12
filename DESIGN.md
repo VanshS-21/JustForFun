@@ -2,33 +2,35 @@
 name: "Bandariya Investigation Bureau"
 description: "A classified dossier for one affectionate, absurd best-friend investigation."
 colors:
-  paper: "oklch(94% 0.028 80)"
-  paper-deep: "oklch(90% 0.035 78)"
-  paper-light: "oklch(97% 0.018 82)"
-  ink: "oklch(20% 0.018 55)"
-  ink-soft: "oklch(36% 0.018 55)"
-  muted: "oklch(50% 0.022 60)"
-  rule: "oklch(72% 0.025 75)"
-  signal: "oklch(61% 0.18 28)"
-  signal-deep: "oklch(48% 0.16 28)"
-  signal-ink: "oklch(16% 0.018 55)"
-  focus: "oklch(58% 0.21 28)"
-  disabled-foreground: "oklch(34% 0.015 55)"
-  disabled-surface: "oklch(91% 0.022 80)"
-  disabled-border: "oklch(50% 0.018 60)"
+  void: "oklch(17% 0.014 40)"
+  void-deep: "oklch(12% 0.012 40)"
+  void-raised: "oklch(23% 0.016 42)"
+  void-edge: "oklch(31% 0.018 44)"
+  paper: "oklch(95% 0.014 85)"
+  paper-dim: "oklch(80% 0.016 80)"
+  muted: "oklch(66% 0.018 70)"
+  ink: "oklch(14% 0.012 40)"
+  signal: "oklch(64% 0.235 27)"
+  signal-bright: "oklch(72% 0.2 32)"
+  signal-deep: "oklch(46% 0.18 27)"
+  caution: "oklch(85% 0.17 92)"
+  focus: "oklch(85% 0.18 95)"
+  disabled-foreground: "oklch(72% 0.012 60)"
+  disabled-surface: "oklch(26% 0.01 45)"
+  disabled-border: "oklch(48% 0.012 50)"
 typography:
   display:
     fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "clamp(3.5rem, 19vw, 6.5rem)"
+    fontSize: "clamp(3.25rem, 20vw, 7rem)"
     fontWeight: 900
-    lineHeight: 1
-    letterSpacing: "-0.025em"
+    lineHeight: 0.9
+    letterSpacing: "-0.03em"
   headline:
     fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "clamp(2rem, 10vw, 3.15rem)"
+    fontSize: "clamp(2.25rem, 11vw, 3.5rem)"
     fontWeight: 800
-    lineHeight: 1.04
-    letterSpacing: "-0.015em"
+    lineHeight: 1
+    letterSpacing: "-0.02em"
   title:
     fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
     fontSize: "1.1875rem"
@@ -55,7 +57,7 @@ typography:
     letterSpacing: "0.04em"
   outlier:
     fontFamily: "JetBrains Mono, Cascadia Mono, monospace"
-    fontSize: "0.75rem"
+    fontSize: "0.6875rem"
     fontWeight: 700
     lineHeight: 1.4
     letterSpacing: "0.04em"
@@ -73,59 +75,68 @@ spacing:
 components:
   security-banner:
     backgroundColor: "{colors.signal}"
-    textColor: "{colors.signal-ink}"
+    textColor: "{colors.ink}"
     typography: "{typography.outlier}"
     padding: "0.5rem clamp(0.75rem, 4vw, 2.5rem)"
     height: "2.75rem"
   bureau-header:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.void-deep}"
+    textColor: "{colors.paper}"
     padding: "0.5rem clamp(0.75rem, 4vw, 2.5rem)"
     height: "3.5rem"
   action-primary:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper-light}"
+    backgroundColor: "{colors.signal}"
+    textColor: "{colors.ink}"
     typography: "{typography.label}"
     rounded: "{rounded.control}"
-    padding: "0.75rem 1rem"
+    padding: "0.75rem 1.5rem"
     height: "2.75rem"
   button-primary:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper-light}"
+    backgroundColor: "{colors.signal}"
+    textColor: "{colors.ink}"
     typography: "{typography.label}"
     rounded: "{rounded.control}"
     padding: "0.75rem 1rem"
     height: "2.75rem"
   button-secondary:
-    backgroundColor: "{colors.paper-light}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.void}"
+    textColor: "{colors.paper}"
     typography: "{typography.label}"
     rounded: "{rounded.control}"
     padding: "0.75rem 1rem"
     height: "2.75rem"
   choice:
-    backgroundColor: "{colors.paper-light}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.void}"
+    textColor: "{colors.paper}"
     typography: "{typography.body}"
     padding: "0.5rem"
     height: "2.75rem"
   choice-selected:
-    backgroundColor: "{colors.paper-deep}"
-    textColor: "{colors.signal-deep}"
+    backgroundColor: "{colors.void-deep}"
+    textColor: "{colors.signal-bright}"
     typography: "{typography.body}"
     padding: "0.5rem"
     height: "2.75rem"
   evidence-sheet:
-    backgroundColor: "{colors.paper-light}"
+    backgroundColor: "{colors.void-raised}"
+    textColor: "{colors.paper}"
+    padding: "1.5rem"
+  forensic-readout:
+    backgroundColor: "{colors.void-deep}"
+    textColor: "{colors.caution}"
+    typography: "{typography.outlier}"
+    padding: "0.75rem 1rem"
+  verdict-block:
+    backgroundColor: "{colors.void-deep}"
+    textColor: "{colors.paper}"
+    padding: "4rem clamp(0.75rem, 4vw, 2.5rem)"
+  certificate-card:
+    backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
     padding: "1.5rem"
-  verdict-block:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper-light}"
-    padding: "4rem clamp(0.75rem, 4vw, 2.5rem)"
   sincerity-statement:
-    backgroundColor: "{colors.paper-light}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.void-deep}"
+    textColor: "{colors.paper}"
     padding: "6rem clamp(0.75rem, 4vw, 2.5rem)"
 ---
 
@@ -137,7 +148,7 @@ components:
 
 This is a private brand experience for one visitor holding a phone in one hand. It begins with the physical discipline of a government dossier, then lets affectionate chaos contaminate the evidence, the appeal process, and the verdict. The design stays legible and controlled even when the investigation becomes openly biased.
 
-The system is tactile, theatrical, and mischievous. Warm manila surfaces, stamped condensed type, filing rules, redactions, and one crooked evidence sheet create the object. Coral behaves like an official warning mark, never a decorative wash. The final paper-light statement releases the visual pressure only after the dark verdict has landed.
+The system is tactile, theatrical, and mischievous. A near-black interrogation room, stamped condensed type at poster scale, hazard stripes, censor bars, forensic readouts, and one crooked evidence sheet create the object. Red behaves like an official warning mark, never a decorative wash. The one light surface in the whole file is the certificate at the end — a keepsake that reads as a real printed document.
 
 It explicitly rejects generic corporate landing-page rhythm, AI-default gloss, and prank-page spectacle. The joke is the case file itself, so every visual move must strengthen that fiction or be removed.
 
@@ -145,36 +156,42 @@ It explicitly rejects generic corporate landing-page rhythm, AI-default gloss, a
 
 - A strict, numbered narrative rail with one deliberately rotated exhibit.
 - Left-biased hierarchy, compact official labels, and oversized condensed findings.
-- Warm paper layers, hard rules, and physical offset shadows instead of floating cards.
-- Sparse signal coral reserved for warnings, selections, focus, and verdict emphasis.
+- Dark layered surfaces, hard rules, and physical offset shadows instead of floating cards.
+- Sparse signal red reserved for warnings, selections, censor bars, stamps, and the verdict.
+- Caution yellow as the machine voice: scan brackets, forensic readouts, and revealed evidence.
 - Mobile-first progressive disclosure that remains a complete readable story without JavaScript.
 - A final shift from aggressive verdict to calm, sincere friendship statement.
 
 ## Colors
 
-The palette is a warm filing cabinet of manila papers and brown-black ink, punctuated by one terracotta-coral signal.
+The palette is a near-black interrogation room lit by one signal red and one caution yellow, with warm paper reserved for the printed certificate.
 
 ### Primary
 
-- **Signal Coral** (`colors.signal`): the narrow breach banner, active case marker, and verdict emphasis.
-- **Deep Signal Coral** (`colors.signal-deep`): stamps, selected testimony, disclosure rules, and physical action shadows.
-- **Focus Coral** (`colors.focus`): focus indicators only, so keyboard focus remains immediate and unmistakable.
+- **Signal Red** (`colors.signal`): the breach banner, active case marker, primary controls, and verdict stamp.
+- **Bright Signal** (`colors.signal-bright`): small red type that needs to clear contrast on dark surfaces.
+- **Deep Signal** (`colors.signal-deep`): rails, offsets, and the shadow beneath physical controls.
+
+### Accent
+
+- **Caution Yellow** (`colors.caution`): scan brackets, forensic readouts, deliberation log, and declassified evidence.
+- **Focus Yellow** (`colors.focus`): focus indicators only, so keyboard focus stays unmistakable on every dark surface.
 
 ### Neutral
 
-- **Manila Paper** (`colors.paper`): the continuous dossier surface and sticky bureau header.
-- **Deep Manila** (`colors.paper-deep`): testimony responses, the jail band, hover feedback, and selected choices.
-- **Lifted Paper** (`colors.paper-light`): evidence sheets, fieldsets, controls, and the sincere ending.
-- **Stamped Ink** (`colors.ink`): primary copy, rails, borders, and the dark verdict surface.
-- **Soft Stamped Ink** (`colors.ink-soft`): secondary copy and silhouette material.
-- **Annotation Ink** (`colors.muted`): quiet metadata when primary hierarchy would be too loud.
-- **Filing Rule** (`colors.rule`): dividers, control boundaries, and offset paper shadows.
-- **Signal Ink** (`colors.signal-ink`): dark readable type on the coral security banner.
-- **Disabled Trio** (`colors.disabled-foreground`, `colors.disabled-surface`, `colors.disabled-border`): a three-channel disabled state with readable contrast.
+- **Interrogation Void** (`colors.void`): the continuous case-file surface.
+- **Deep Void** (`colors.void-deep`): readouts, censor bars, the verdict band, and the sincere ending.
+- **Raised Void** (`colors.void-raised`): evidence sheets, fieldsets, and control wells.
+- **Void Edge** (`colors.void-edge`): dividers and control boundaries.
+- **Case Paper** (`colors.paper`): primary copy, and the certificate card surface.
+- **Dimmed Paper** (`colors.paper-dim`): secondary copy and supporting prose.
+- **Muted Ink** (`colors.muted`): quiet metadata when primary hierarchy would be too loud.
+- **Stamp Ink** (`colors.ink`): dark readable type on red, yellow, and certificate surfaces.
+- **Disabled Trio** (`colors.disabled-foreground`, `colors.disabled-surface`, `colors.disabled-border`): a three-channel disabled state with readable contrast and no opacity tricks.
 
-**The Rare Signal Rule.** Signal coral is evidence, not wallpaper. Keep it to narrow warnings, focus, selection, stamps, and the verdict headline.
+**The Rare Signal Rule.** Signal red is evidence, not wallpaper. Keep it to narrow warnings, focus, selection, stamps, censor bars, and the verdict.
 
-**The Dark-Surface Rule.** Every ink-dark surface explicitly switches its text to lifted paper or signal coral in the same component rule.
+**The Dark-Surface Rule.** Every focusable control sits on a dark surface, which is what lets one bright focus ring clear 3:1 everywhere; the certificate is the only light card and holds nothing focusable.
 
 ## Typography
 
@@ -184,7 +201,7 @@ The palette is a warm filing cabinet of manila papers and brown-black ink, punct
 
 **Outlier/Stamp Font:** JetBrains Mono, with Cascadia Mono and monospace fallbacks
 
-**Character:** Barlow Condensed supplies the overconfident bureaucracy, Geist keeps every joke and interface label readable on a phone, and JetBrains Mono appears only as the security breach banner and suspicion stamp. The three faces never trade jobs.
+**Character:** Barlow Condensed supplies the overconfident bureaucracy, Geist keeps every joke and interface label readable on a phone, and JetBrains Mono is the voice of the machine itself — the breach banner, the suspicion stamp, the forensic readout, the deliberation log, and the exhibit captions. The three faces never trade jobs.
 
 ### Hierarchy
 
@@ -194,13 +211,13 @@ The palette is a warm filing cabinet of manila papers and brown-black ink, punct
 - **Lead** (`typography.lead`): cover deck, verdict sentence, and sincere body when the prose needs more presence.
 - **Body** (`typography.body`): all running copy, with a 65ch maximum measure.
 - **Label** (`typography.label`): compact metadata, controls, and closing notation in the Geist body family.
-- **Outlier** (`typography.outlier`): the security breach banner and suspicion stamp only; never general metadata, controls, numerals, or closing notation.
+- **Outlier** (`typography.outlier`): the machine voice only — breach banner, suspicion stamp, forensic readout, deliberation log, exhibit captions; never running copy, headings, or control labels.
 
-**The Roman Display Rule.** Headings are never italic. Emphasis comes from weight, size, rule work, and the rare coral signal.
+**The Roman Display Rule.** Headings are never italic. Emphasis comes from weight, size, rule work, and the rare red signal.
 
-**The Readable File Rule.** Body copy never drops below 1rem, and display line-height never drops below 1 on wrapping uppercase text.
+**The Readable File Rule.** Body copy never drops below 1rem, and display line-height never drops below 0.9 on wrapping uppercase text.
 
-**The Signature Outlier Rule.** JetBrains Mono is a deliberately scarce third face: it appears only in the security breach banner and suspicion stamp. Metadata, controls, labels, and numerals stay in the body or display families.
+**The Signature Outlier Rule.** JetBrains Mono is the machine voice of the bureau: breach banner, suspicion stamp, forensic readout, deliberation log, and exhibit captions. Running copy, headings, and control labels stay in the body or display families.
 
 ## Elevation
 
@@ -208,11 +225,17 @@ The system is flat by default. Depth comes from paper overlap, a small hard offs
 
 ### Shadow Vocabulary
 
-- **Control Press** (`0.25rem 0.25rem 0 var(--color-signal-deep)`): the primary action rests against a coral filing offset, then compresses on activation.
-- **Paper Offset** (`0.5rem 0.5rem 0 var(--color-rule)`): evidence sheets and fieldsets separate from the paper beneath them without pretending to float.
-- **Pressed Edge** (`inset 0 -0.125rem 0 var(--color-ink)`): the bureau mark gains a physical bottom edge while active.
+- **Control Press** (`0.25rem 0.25rem 0 var(--color-signal-deep)`): the primary action rests against a red filing offset, then compresses on activation.
+- **Paper Offset** (`0.5rem 0.5rem 0 var(--color-void-deep)`): evidence sheets and fieldsets separate from the surface beneath them without pretending to float.
+- **Pressed Edge** (`inset 0 -0.125rem 0 var(--color-signal)`): the bureau mark gains a physical bottom edge while active.
 
 **The Paper, Not Glass Rule.** Surfaces may overlap, rotate, or cast a hard offset. Blur, translucency, and decorative glass are forbidden.
+
+## Motion
+
+Motion is theatrical but bounded: a scanline sweeping the suspect photo, censor bars popping open in sequence, the verdict stamp slamming down with a single page shake, and the ending arriving one line at a time at reading pace.
+
+**The Calm Path Rule.** Every animated reveal has a reduced-motion path that shows the complete content at once, never a truncated version of it.
 
 ## Components
 

@@ -1,25 +1,31 @@
 /* Hallmark · macrostructure: Narrative Workflow · F4 knobs: numbering=case-phases, layout=vertical-stack, connector=solid-rail
- * theme: custom · vibe: "classified dossier, affectionate chaos" · paper: oklch(94% 0.028 80) · accent: oklch(61% 0.18 28)
- * display: Barlow Condensed · body: Geist · axes: light / display-condensed-bold / chromatic-terracotta
+ * theme: custom · vibe: "midnight interrogation room, affectionate chaos" · void: oklch(17% 0.014 40) · accent: oklch(64% 0.235 27)
+ * display: Barlow Condensed · body: Geist · mono: JetBrains Mono · axes: dark / display-condensed-black / chromatic-signal-red
  * genre: playful · nav: N7 Brutal Slab · footer: Ft5 Statement · studied: no · context: explicit
- * contrast: pass (40-41) · slop: pass (1-58) · typography: pass (38; third face in 2 signature slots) · mobile: pass (34, 49, 50-57)
+ * surfaces: dark-dominant so one bright focus ring clears 3:1 everywhere a control can land
  */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 */
 :root {
-  --color-paper: oklch(94% 0.028 80);
-  --color-paper-deep: oklch(90% 0.035 78);
-  --color-paper-light: oklch(97% 0.018 82);
-  --color-ink: oklch(20% 0.018 55);
-  --color-ink-soft: oklch(36% 0.018 55);
-  --color-muted: oklch(50% 0.022 60);
-  --color-rule: oklch(72% 0.025 75);
-  --color-signal: oklch(61% 0.18 28);
-  --color-signal-deep: oklch(48% 0.16 28);
-  --color-signal-ink: oklch(16% 0.018 55);
-  --color-focus: oklch(58% 0.21 28);
-  --color-disabled-foreground: oklch(34% 0.015 55);
-  --color-disabled-surface: oklch(91% 0.022 80);
-  --color-disabled-border: oklch(50% 0.018 60);
+  /* Dark-dominant surfaces. The only light card is the certificate, which
+   * holds no focusable controls. */
+  --color-void: oklch(17% 0.014 40);
+  --color-void-deep: oklch(12% 0.012 40);
+  --color-void-raised: oklch(23% 0.016 42);
+  --color-void-edge: oklch(31% 0.018 44);
+
+  --color-paper: oklch(95% 0.014 85);
+  --color-paper-dim: oklch(80% 0.016 80);
+  --color-muted: oklch(66% 0.018 70);
+  --color-ink: oklch(14% 0.012 40);
+
+  --color-signal: oklch(64% 0.235 27);
+  --color-signal-bright: oklch(72% 0.2 32);
+  --color-signal-deep: oklch(46% 0.18 27);
+  --color-caution: oklch(85% 0.17 92);
+
+  --color-focus: oklch(85% 0.18 95);
+  --color-disabled-foreground: oklch(72% 0.012 60);
+  --color-disabled-surface: oklch(26% 0.01 45);
+  --color-disabled-border: oklch(48% 0.012 50);
 
   --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
   --font-body: "Geist", "Aptos", sans-serif;
@@ -34,11 +40,13 @@
   --space-2xl: 4rem;
   --space-3xl: 6rem;
 
+  --text-mono: 0.6875rem;
   --text-label: 0.75rem;
   --text-body: 1rem;
   --text-lead: 1.1875rem;
-  --text-title: clamp(2rem, 10vw, 3.15rem);
-  --text-display: clamp(3.5rem, 19vw, 6.5rem);
+  --text-title: clamp(2.25rem, 11vw, 3.5rem);
+  --text-display: clamp(3.25rem, 20vw, 7rem);
+  --text-stamp: clamp(2.75rem, 16vw, 5.5rem);
 
   --page-gutter: clamp(var(--space-sm), 4vw, var(--space-xl));
   --safe-area-top: env(safe-area-inset-top, 0px);
@@ -53,6 +61,7 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-slam: cubic-bezier(0.6, -0.4, 0.3, 1.6);
   --dur-micro: 120ms;
   --dur-short: 220ms;
   --dur-long: 420ms;

@@ -1,7 +1,9 @@
 /* Mobile-first enhancements: composition changes only when the content earns room. */
 @media (min-width: 40rem) {
   .case-phase,
+  .deliberation,
   .verdict,
+  .certificate,
   .sincere-ending {
     padding-block-start: var(--space-2xl);
   }
@@ -14,12 +16,20 @@
     transform: rotate(-1.2deg);
   }
 
+  .exhibit-strip {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
   fieldset {
     padding: var(--space-lg);
   }
 
   fieldset label {
     padding-inline: var(--space-sm);
+  }
+
+  .certificate-card {
+    padding: var(--space-xl);
   }
 }
 
@@ -48,7 +58,7 @@
     grid-area: title;
   }
 
-  .case-cover > p:not(.case-label) {
+  .case-deck {
     grid-area: deck;
   }
 
@@ -73,9 +83,17 @@
     gap: var(--space-xl);
   }
 
-  .suspect-silhouette {
+  .scan-frame {
     max-inline-size: none;
     margin-inline: 0;
+  }
+
+  .suspect-photo {
+    max-inline-size: none;
+  }
+
+  .scan-readout {
+    grid-column: 2;
   }
 
   .evidence-sheet dl {
@@ -92,7 +110,8 @@
     grid-column: 2;
   }
 
-  .charges p {
+  .charges p,
+  .declassify {
     grid-column: 3;
   }
 
@@ -107,6 +126,10 @@
 
   #interrogation fieldset:nth-of-type(2) {
     margin-inline-start: var(--space-xl);
+  }
+
+  .certificate-card {
+    max-inline-size: 44rem;
   }
 
   .sincere-ending h2 {
@@ -129,10 +152,6 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .bureau-mark:not([aria-disabled="true"]):hover {
-    background-color: var(--color-paper-deep);
-  }
-
   .action:not([aria-disabled="true"]):hover {
     transform: translateY(-1px);
   }
@@ -142,17 +161,16 @@
   }
 
   fieldset label:not(:has(input:checked)):not(:has(input:disabled)):hover {
-    background-color: var(--color-paper-deep);
+    background-color: var(--color-void-raised);
+  }
+
+  [data-jail-primary]:not(:disabled):not([aria-disabled="true"]):hover,
+  [data-protest-button]:not(:disabled):not([aria-disabled="true"]):hover {
+    background-color: var(--color-signal-bright);
     color: var(--color-ink);
   }
 
-  [data-jail-primary]:not(:disabled):not([aria-disabled="true"]):hover {
-    background-color: var(--color-ink-soft);
-    color: var(--color-paper-light);
-  }
-
-  [data-innocence]:not(:disabled):not([aria-disabled="true"]):hover {
-    background-color: var(--color-paper-deep);
-    color: var(--color-ink);
+  .declassify:not(:disabled):hover {
+    background-color: var(--color-void-raised);
   }
 }

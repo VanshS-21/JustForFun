@@ -1,9 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { JAIL_MESSAGES } from '../../src/content/case-copy.js';
+import { JAIL } from '../../src/content/case-copy.js';
 import { createCaseStore } from '../../src/state/storage.js';
 import { bindJailAppeal } from '../../src/ui/jail-appeal.js';
 
-const REVOCATION = 'Release revoked: ice cream discovered in possession.';
+const JAIL_MESSAGES = JAIL.messages;
+const REVOCATION = JAIL.revocation;
+const CAUGHT = JAIL.innocenceCaught;
 
 function createEventNode({ textContent = '' } = {}) {
   const listeners = new Map();
@@ -38,7 +40,7 @@ function createEventNode({ textContent = '' } = {}) {
 function createJailRoot() {
   const primary = createEventNode();
   const innocence = createEventNode();
-  const status = createEventNode({ textContent: 'Three reviews stand between the suspect and freedom.' });
+  const status = createEventNode({ textContent: JAIL.intro });
   const nodes = {
     '[data-jail-primary]': primary,
     '[data-innocence]': innocence,
@@ -73,22 +75,22 @@ describe('jail appeal binding', () => {
     const store = createCaseStore({ storage: undefined });
     bindJailAppeal({ root, store, reducedMotion: { matches: false } });
 
-    expect(primary.textContent).toBe('Apply for release');
+    expect(primary.textContent).toBe(JAIL.labels[0]);
 
     primary.emit('click');
     expect(store.getState().jailAttempt).toBe(1);
     expect(status.textContent).toBe(JAIL_MESSAGES[0]);
-    expect(primary.textContent).toBe('File appeal');
+    expect(primary.textContent).toBe(JAIL.labels[1]);
 
     primary.emit('click');
     expect(store.getState().jailAttempt).toBe(2);
     expect(status.textContent).toBe(JAIL_MESSAGES[1]);
-    expect(primary.textContent).toBe('Request final review');
+    expect(primary.textContent).toBe(JAIL.labels[2]);
 
     primary.emit('click');
     expect(store.getState().jailAttempt).toBe(3);
     expect(status.textContent).toBe(JAIL_MESSAGES[2]);
-    expect(primary).toMatchObject({ textContent: 'Final review complete', disabled: true });
+    expect(primary).toMatchObject({ textContent: JAIL.finalLabel, disabled: true });
 
     primary.emit('click');
     expect(store.getState().jailAttempt).toBe(3);
@@ -115,7 +117,7 @@ describe('jail appeal binding', () => {
     innocence.emit('click', firstClick);
     expect(firstClick.preventDefault).toHaveBeenCalledOnce();
     expect(firstClick.stopPropagation).toHaveBeenCalledOnce();
-    expect(status.textContent).toBe('Three reviews stand between the suspect and freedom.');
+    expect(status.textContent).toBe(JAIL.intro);
 
     const secondPointer = { preventDefault: vi.fn(), stopPropagation: vi.fn() };
     innocence.emit('pointerdown', secondPointer);
@@ -127,7 +129,7 @@ describe('jail appeal binding', () => {
     innocence.emit('click', secondClick);
     expect(secondClick.preventDefault).toHaveBeenCalledOnce();
     expect(secondClick.stopPropagation).toHaveBeenCalledOnce();
-    expect(status.textContent).toBe('Three reviews stand between the suspect and freedom.');
+    expect(status.textContent).toBe(JAIL.intro);
 
     const thirdPointer = { preventDefault: vi.fn(), stopPropagation: vi.fn() };
     innocence.emit('pointerdown', thirdPointer);
@@ -140,7 +142,7 @@ describe('jail appeal binding', () => {
     innocence.emit('click', thirdClick);
     expect(thirdClick.preventDefault).not.toHaveBeenCalled();
     expect(thirdClick.stopPropagation).not.toHaveBeenCalled();
-    expect(status.textContent).toBe('Nice try. Denial has been added to the evidence.');
+    expect(status.textContent).toBe(CAUGHT);
 
     const keyboardRoot = createJailRoot();
     const keyboardStore = createCaseStore({ storage: undefined });
@@ -153,7 +155,7 @@ describe('jail appeal binding', () => {
     expect(keyboardRoot.innocence.style.getPropertyValue('--dodge-x')).toBe('16px');
     expect(keyboardRoot.innocence.style.getPropertyValue('--dodge-y')).toBe('-8px');
     expect(keyboardStore.getState().innocenceDodges).toBe(1);
-    expect(keyboardRoot.status.textContent).toBe('Nice try. Denial has been added to the evidence.');
+    expect(keyboardRoot.status.textContent).toBe(CAUGHT);
   });
 
   it('clears a missed suppression before keyboard and third-attempt pointer activation', () => {
@@ -187,7 +189,7 @@ describe('jail appeal binding', () => {
     expect(thirdAttemptStore.getState().innocenceDodges).toBe(2);
     expect(thirdClick.preventDefault).not.toHaveBeenCalled();
     expect(thirdClick.stopPropagation).not.toHaveBeenCalled();
-    expect(thirdAttemptRoot.status.textContent).toBe('Nice try. Denial has been added to the evidence.');
+    expect(thirdAttemptRoot.status.textContent).toBe(CAUGHT);
   });
 
   it('uses reduced-motion safe behavior and resolves the final status without delay', () => {
@@ -236,9 +238,9 @@ describe('jail appeal binding', () => {
   });
 
   it.each([
-    [1, JAIL_MESSAGES[0], 'File appeal', false],
-    [2, JAIL_MESSAGES[1], 'Request final review', false],
-    [3, REVOCATION, 'Final review complete', true],
+    [1, JAIL_MESSAGES[0], JAIL.labels[1], false],
+    [2, JAIL_MESSAGES[1], JAIL.labels[2], false],
+    [3, REVOCATION, JAIL.finalLabel, true],
   ])('restores attempt %i with its matching status and control state', (jailAttempt, message, label, disabled) => {
     const { root, primary, status } = createJailRoot();
     bindJailAppeal({ root, store: restoredStore(jailAttempt), reducedMotion: { matches: false } });

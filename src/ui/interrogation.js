@@ -2,7 +2,9 @@ import { QUESTIONS } from '../content/case-copy.js';
 
 const EVENTS = Object.freeze({
   iceCream: 'ANSWER_ICE_CREAM',
+  spelling: 'ANSWER_SPELLING',
   reels: 'ANSWER_REEL',
+  wrong: 'ANSWER_WRONG',
   bandariya: 'ANSWER_BANDARIYA',
 });
 

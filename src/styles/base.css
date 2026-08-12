@@ -8,8 +8,8 @@
 html {
   overflow-x: clip;
   min-inline-size: 20rem;
-  background-color: var(--color-paper);
-  color: var(--color-ink);
+  background-color: var(--color-void);
+  color: var(--color-paper);
   scroll-padding-block-start: calc(var(--size-header) + var(--space-sm) + var(--safe-area-top));
 }
 
@@ -19,8 +19,8 @@ body {
   min-block-size: 100%;
   margin: 0;
   padding-block-end: env(safe-area-inset-bottom);
-  background-color: var(--color-paper);
-  color: var(--color-ink);
+  background-color: var(--color-void);
+  color: var(--color-paper);
   font-family: var(--font-body);
   font-size: var(--text-body);
   font-synthesis: none;
@@ -30,14 +30,14 @@ body {
 
 button,
 input {
-  color: var(--color-ink);
+  color: var(--color-paper);
   font: inherit;
 }
 
 button,
 input,
 label {
-  -webkit-tap-highlight-color: var(--color-paper-deep);
+  -webkit-tap-highlight-color: var(--color-void-raised);
 }
 
 h1,
@@ -47,7 +47,7 @@ legend {
   margin: 0;
   min-width: 0;
   overflow-wrap: anywhere;
-  color: var(--color-ink);
+  color: var(--color-paper);
   font-family: var(--font-display);
   font-style: normal;
   font-weight: 800;
@@ -56,13 +56,15 @@ legend {
 p,
 dl,
 dd,
-ul {
+ul,
+figure {
   margin: 0;
 }
 
 p,
 li,
-dd {
+dd,
+figcaption {
   overflow-wrap: break-word;
 }
 
@@ -71,7 +73,11 @@ p {
 }
 
 a {
-  color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+img {
+  max-inline-size: 100%;
 }
 
 fieldset {
@@ -99,10 +105,21 @@ button,
   display: none !important;
 }
 
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .fallback-only {
   margin-block-start: var(--space-md);
   padding-inline-start: var(--space-lg);
-  color: var(--color-ink-soft);
+  color: var(--color-paper-dim);
   font-size: var(--text-body);
 }
 
@@ -116,6 +133,31 @@ button,
 
 [data-response].is-updating {
   opacity: 0;
+}
+
+/* Every progressively revealed beat: hidden only once JavaScript has taken
+ * over, so the no-JS document still reads as one complete printed case file. */
+#case-file[data-enhanced="true"] :is(
+  [data-scan-step],
+  [data-scan-verdict],
+  [data-deliberation-step],
+  [data-ending-step]
+) {
+  opacity: 0;
+  transform: translateY(0.35rem);
+  transition:
+    opacity var(--dur-short) var(--ease-out),
+    transform var(--dur-short) var(--ease-out);
+}
+
+#case-file[data-enhanced="true"] :is(
+  [data-scan-step],
+  [data-scan-verdict],
+  [data-deliberation-step],
+  [data-ending-step]
+)[data-revealed="true"] {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -133,14 +175,36 @@ button,
 
   .security-banner,
   .case-cover h1,
-  .case-stamp {
+  .case-stamp,
+  .scan-line,
+  .verdict-stamp {
     animation: none !important;
+  }
+
+  /* Both of these are drawn by their animation, so without one they need an
+   * explicit resting state or the calm path simply loses them. */
+  .scan-line {
+    display: none !important;
+  }
+
+  .verdict-stamp[data-slam="true"] {
+    opacity: 1 !important;
+    transform: rotate(-12deg) scale(1) !important;
   }
 
   .action,
   button,
   .bureau-mark,
   [data-innocence] {
+    transform: none !important;
+  }
+
+  #case-file[data-enhanced="true"] :is(
+    [data-scan-step],
+    [data-scan-verdict],
+    [data-deliberation-step],
+    [data-ending-step]
+  ) {
     transform: none !important;
   }
 
